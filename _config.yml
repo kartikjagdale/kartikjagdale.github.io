@@ -42,6 +42,11 @@ defaults:
       subsection: angular
 
   - scope:
+      path: blogs/ai-fundamentals
+    values:
+      subsection: ai-fundamentals
+
+  - scope:
       path: blogs
     values:
       section: blogs
