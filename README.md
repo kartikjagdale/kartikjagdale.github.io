@@ -1,55 +1,54 @@
-# Kartik Jagdale's Blog
+# Kartik Jagdale — Personal Blog
 
-Personal github website to publish technical and non-technical blogs.
+Personal site and blog hosted at **https://kartikjagdale.github.io/**
 
-The project is being hosted on <https://kartikjagdale.github.io/>
+Covers technical and non-technical writing across AI/ML, system design, software architecture, and frontend engineering.
 
-Please have a look!
+## Topics
 
-# My Jekyll Blog
+- AI fundamentals & agentic workflows
+- High-level and low-level system design
+- Software architecture
+- JavaScript
 
-This is a simple Jekyll blog project that can be run locally using Docker and Docker Compose.
+## Running Locally
 
-## Prerequisites
+Requires Docker and Docker Compose.
 
-Make sure you have the following installed on your machine:
+```bash
+git clone https://github.com/kartikjagdale/kartikjagdale.github.io.git
+cd kartikjagdale.github.io
+docker-compose up
+```
 
-- Docker
-- Docker Compose
-
-## Getting Started
-
-To run the Jekyll blog locally, follow these steps:
-
-1. Clone the repository to your local machine:
-
-   ```
-   git clone <repository-url>
-   cd my-jekyll-blog
-   ```
-
-2. Build and start the Docker containers:
-
-   ```
-   docker-compose up
-   ```
-
-3. Open your web browser and navigate to `http://localhost:4000` to view your Jekyll blog.
-
-## Live Reloading
-
-The Docker Compose setup includes live reloading. Any changes you make to the source files will automatically refresh the browser.
+Open **http://localhost:4000** in your browser. Changes to source files reload automatically.
 
 ## Project Structure
 
-- `_config.yml`: Configuration settings for the Jekyll site.
-- `_posts/`: Directory containing blog posts.
-- `_layouts/`: Directory containing layout templates.
-- `Dockerfile`: Instructions to build the Docker image for the Jekyll blog.
-- `docker-compose.yml`: Defines services and configurations for Docker.
-- `Gemfile`: Lists required Ruby gems for the Jekyll site.
-- `Gemfile.lock`: Locks the versions of the gems specified in the Gemfile.
+```
+_config.yml       → Jekyll site configuration
+_layouts/         → HTML layout templates
+_includes/        → Reusable partials
+blogs/            → Blog post source files
+public/           → Static assets (CSS, images, PDFs)
+index.html        → Homepage
+Dockerfile        → Docker image for local development
+docker-compose.yml → Local dev service config
+Gemfile           → Ruby gem dependencies
+robots.txt        → AI crawler block rules
+```
 
-## Contributing
+## License
 
-Feel free to submit issues or pull requests for improvements or bug fixes.
+Copyright (C) 2026 Kartik Jagdale.
+
+All original content (blog posts, writing) is licensed under
+[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) —
+free to share with attribution, non-commercial only.
+
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC_BY--NC_4.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/)
+[![No AI Training](https://img.shields.io/badge/No_AI_Training-red.svg)](#)
+
+**AI training restriction:** You may not use any content from this site to train,
+fine-tune, or develop machine learning or AI models without explicit written
+permission. See [`LICENSE.md`](./LICENSE.md) for full terms.

@@ -1,9 +1,21 @@
-# Released under MIT License
+# License
 
-Copyright (c) 2013 Mark Otto.
+## Site Content
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+Copyright (C) 2026 Kartik Jagdale. All rights reserved.
 
-The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+The original content on this site — including blog posts, articles, writing, and
+personal projects — is licensed under the
+[Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0)](https://creativecommons.org/licenses/by-nc/4.0/).
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+You are free to share and adapt the content for non-commercial purposes, provided
+you give appropriate credit and link back to the original.
+
+### Additional Restriction — AI Training
+
+Notwithstanding any other provision of this license, you may not use the content
+on this site to train, fine-tune, distill, or otherwise develop machine learning
+or artificial intelligence models, including but not limited to large language
+models, neural networks, or embedding models, without explicit prior written
+permission from the copyright holder.
+
