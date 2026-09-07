@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy for Kapila</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #5a5a5a;
+    --border: #e2e2e2;
+    --code-bg: #f2f2f2;
+    --link: #1a56db;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --fg: #eaeaea;
+      --muted: #a3a3a3;
+      --border: #2c2f36;
+      --code-bg: #1f2228;
+      --link: #7aa7ff;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 2.5rem 1.25rem 5rem;
+  }
+  main {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.25rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+    margin-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    padding-top: 1.5rem;
+  }
+  p, li {
+    font-size: 1rem;
+  }
+  .updated {
+    color: var(--muted);
+    margin-top: 0;
+  }
+  code {
+    background: var(--code-bg);
+    padding: 0.1em 0.4em;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  a {
+    color: var(--link);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--code-bg);
+  }
+  footer {
+    margin-top: 3rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+<main>
+
+<h1>Privacy Policy for Kapila</h1>
+<p class="updated"><strong>Last updated: 17 August 2026</strong></p>
+
+<p>Kapila is an Android app for reading research papers and saved articles, with AI
+features that run on your own phone. This policy explains what happens to your
+information when you use it.</p>
+
+<p>It is written to be read, not to be survived. If anything here is unclear, the
+contact address at the bottom is a real one.</p>
+
+<p><strong>Who this policy is from.</strong> Kapila is made by Kartik Jagdale, an independent
+developer. Throughout this document, &quot;we&quot; means that one person, and &quot;the app&quot;
+means Kapila for Android (package name <code>com.coderaga.kapila</code>).</p>
+
+<h2>The short version</h2>
+<ul>
+  <li>Your papers, articles, highlights, notes, tags and chat history are stored on
+    your phone. They are not uploaded to us, because there is no service of ours
+    for them to be uploaded to.</li>
+  <li>The AI features run on your phone. Questions you ask about a paper are
+    answered by a model file stored on your device, not by a remote service.</li>
+  <li>The app does reach the internet, but only to fetch things you asked for: a
+    paper from arXiv, the text of an article you saved, or a model file you chose
+    to download. Those requests reveal your IP address to those services, the same
+    way visiting any website does.</li>
+  <li>If advertising is enabled in the version you have installed, Google's
+    advertising system collects information about your device. The Advertising
+    section below explains exactly what that means and how to tell whether it
+    applies to you.</li>
+  <li>Crash reporting is switched off in the current release. If a later version
+    turns it on, a crash sends the error and basic device information, never your
+    reading. The Analytics and crash reporting section explains it in full.</li>
+</ul>
+
+<h2>Information stored on your device</h2>
+<p>The following is created by you, or by the app on your behalf, and is written to
+storage that belongs to the app on your phone:</p>
+<ul>
+  <li>Papers and articles you have saved, including their text and any PDF files</li>
+  <li>Highlights, notes, tags and collections</li>
+  <li>Your reading progress and reading preferences, such as text size and theme</li>
+  <li>Questions you have asked the AI and the answers it produced</li>
+  <li>The search index the app builds so it can find relevant passages in a document</li>
+  <li>Any AI model files you chose to add</li>
+</ul>
+<p>We have no access to any of it. It is not transmitted to us, and there is no
+server of ours that receives it. It stays on the phone until you delete the item
+inside the app, clear the app's data in Android settings, or uninstall the app.
+Uninstalling removes all of it, including model files, which can be several
+gigabytes and would need downloading again.</p>
+<p>Because none of this leaves your device, we cannot recover it for you if it is
+lost, and we cannot transfer it to a new phone.</p>
+
+<h2>When the app connects to the internet</h2>
+<p>The app makes network requests only when an action you took requires one. It
+does not sync in the background and it does not phone home on a schedule.</p>
+<table>
+  <thead>
+    <tr><th>What you did</th><th>What the app contacts</th><th>What that service can see</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Added or searched for a paper</td><td>arXiv (<code>export.arxiv.org</code>)</td><td>Your IP address, and which paper or search term you asked for</td></tr>
+    <tr><td>Saved an article from a link</td><td>The website that article is hosted on</td><td>Your IP address, and that you requested that page</td></tr>
+    <tr><td>Browsed the Hacker News list</td><td>The Hacker News API</td><td>Your IP address</td></tr>
+    <tr><td>Tapped a link to download a model</td><td>Hugging Face, in your browser</td><td>Your IP address, and which model file you opened</td></tr>
+  </tbody>
+</table>
+<p>These are ordinary web requests to services we do not control. Each of those
+services has its own privacy policy, and their handling of your IP address and
+request is governed by it, not by this one. We do not receive a copy of these
+requests and we do not log them.</p>
+<p>The AI features themselves make no network requests at all. Generating a
+summary, explaining a term, or answering a question about a paper happens
+entirely on your phone, and works with the network switched off.</p>
+
+<h2>Advertising</h2>
+<p><strong>Status in the current release: advertising is not enabled.</strong> The app does not
+request or display ads, and the advertising system described below is not
+initialised. This section is written in advance because that is expected to
+change, and because the advertising software is present in the app even while it
+is switched off. When advertising is turned on, this policy will be updated and
+the date at the top of this page will change.</p>
+<p>When advertising is enabled, the app uses <strong>Google AdMob</strong> to show a banner on
+the library screen. Google AdMob is provided by Google LLC, and when it is
+active it collects and shares information with Google and its advertising
+partners, including:</p>
+<ul>
+  <li>Device and advertising identifiers</li>
+  <li>Your IP address, which indicates your approximate location</li>
+  <li>Information about how you interact with the ad and with the app</li>
+  <li>Diagnostic information such as crashes and performance data</li>
+</ul>
+<p>This information is collected by Google, not by us. We receive only aggregate
+reports, such as how many ads were shown and how much revenue they earned. We
+never receive information that identifies you.</p>
+<p>Google's use of this information is governed by Google's own privacy policy:
+<a href="https://policies.google.com/privacy">https://policies.google.com/privacy</a>. You can read how Google uses data from
+apps that use its services at
+<a href="https://policies.google.com/technologies/partner-sites">https://policies.google.com/technologies/partner-sites</a>.</p>
+<p><strong>Your controls.</strong> Android lets you reset or delete your advertising ID at any
+time, under Settings, then Privacy, then Ads. Doing so limits how ads are
+personalised for you. If you are in the European Economic Area, the United
+Kingdom or Switzerland, the app will ask for your consent before any
+personalised advertising happens, and you can change that choice at any time
+from a row in the app's own Settings screen. Declining does not restrict any
+feature of the app.</p>
+<p>Your reading material is never used to target advertising. The papers you save,
+the notes you write, and the questions you ask the AI are not shared with any
+advertising system, because they never leave your phone.</p>
+
+<h2>Analytics and crash reporting</h2>
+<p>The app contains no analytics service. We do not measure how you use it, which
+papers you open, or how long you read.</p>
+<p><strong>Crash reporting: present in the app, switched off in the current release.</strong>
+The app includes the Sentry crash reporting library, provided by Functional
+Software, Inc. It is inactive: the release ships without a Sentry key, so the
+library is never started and a crash sends nothing anywhere. This section is
+written in advance because that is expected to change once the app is in
+testing, and because the library is in the app either way. When crash reporting
+is turned on, this policy will be updated and the date at the top of this page
+will change.</p>
+<p>When it is on, a crash report contains the error, the sequence of code that led
+to it, the app version, and basic device information such as the Android
+version and device model. It is sent only when the app actually crashes or hits
+an error the app itself reports. It never contains your papers, articles,
+notes, highlights, tags, chat messages, or anything you typed. The app is
+configured so that no user activity trail, no network activity trail, and no
+session or usage ping is collected or sent, only the crash itself. Reports are
+not linked to any identity, because the app has no accounts.</p>
+<p>Sentry's handling of that data is governed by Sentry's own privacy policy:
+<a href="https://sentry.io/privacy/">https://sentry.io/privacy/</a>.</p>
+
+<h2>Permissions the app asks for</h2>
+<ul>
+  <li><strong>Internet access.</strong> Needed to fetch papers, article text and model downloads,
+    and for advertising and crash reporting when those are enabled.</li>
+  <li><strong>Access to files you choose.</strong> When you add a PDF or an AI model file, Android
+    shows you its own file picker and gives the app only the single file you
+    picked. The app copies that file into its own storage. It cannot browse your
+    device's files on its own.</li>
+  <li><strong>Vibration.</strong> Used for small feedback effects in the interface.</li>
+  <li><strong>Background processing.</strong> While the app is working on a summary, it shows
+    an ongoing notification and keeps the phone's processor awake so the job
+    can finish even with the screen off. Both stop as soon as the job ends or
+    you cancel it.</li>
+</ul>
+
+<h2>Children</h2>
+<p>Kapila is not directed at children, and it is not designed for or marketed to
+anyone under 13. We do not knowingly collect personal information from children.
+If advertising is enabled, ad content is restricted to Google's most restrictive
+content rating.</p>
+
+<h2>Your rights</h2>
+<p>Because we hold no personal information about you, there is generally nothing
+for us to give you a copy of, correct, or delete on request. The data the app
+creates is on your phone and under your control:</p>
+<ul>
+  <li>To delete one paper or article, remove it inside the app.</li>
+  <li>To delete everything, clear the app's storage in Android settings, or
+    uninstall the app.</li>
+  <li>To reset advertising identifiers, use Android's own advertising settings.</li>
+  <li>If you are in the EEA, the UK or Switzerland, you can withdraw or change your
+    advertising consent at any time from the app's Settings screen.</li>
+</ul>
+<p>If you believe we hold information about you and want to exercise a right over
+it, write to the address below and we will respond.</p>
+
+<h2>Security</h2>
+<p>Information the app stores is kept in storage private to the app, protected by
+Android's own application sandbox and by whatever device encryption your phone
+uses. Anyone with unlocked physical access to your phone can read what is in the
+app, in the same way they could read anything else on it.</p>
+<p>We cannot promise that any system is perfectly secure. What we can say is that
+there is no server of ours holding your reading material, so there is no
+database of it to breach.</p>
+
+<h2>Links to other services</h2>
+<p>The app links out to arXiv, Hugging Face, and the websites of articles you save.
+Opening those links takes you to services we do not run and are not responsible
+for. Their privacy policies apply once you are there.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, the date at the top of this page will change with it.
+Changes that affect what information is collected, in particular enabling
+advertising, switching crash reporting on, or adding analytics, will be
+reflected here and in the app's Data safety section on Google Play before the
+version making that change is released.</p>
+
+<h2>Contact</h2>
+<p>Questions, corrections and privacy requests:</p>
+<p><strong>Kartik Jagdale</strong><br>
+Email: <a href="mailto:kartikjagdale11@gmail.com">kartikjagdale11@gmail.com</a></p>
+<p>We aim to respond within 30 days.</p>
+
+<footer>Kapila &mdash; com.coderaga.kapila</footer>
+
+</main>
+</body>
+</html>
