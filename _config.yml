@@ -47,6 +47,11 @@ defaults:
       subsection: ai-fundamentals
 
   - scope:
+      path: blogs/on-device-ai
+    values:
+      subsection: on-device-ai
+
+  - scope:
       path: blogs
     values:
       section: blogs

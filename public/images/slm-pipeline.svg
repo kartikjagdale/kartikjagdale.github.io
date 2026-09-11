@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" role="img" aria-labelledby="t d">
+  <title id="t">The pipeline, free work in green and model work in blue</title>
+  <desc id="d">A PDF is extracted to clean text and grouped into sections. Free string work builds a section spine and a list of term candidates with evidence sentences. Each feeds exactly one model call, one producing five summary facets and the other producing a glossary.</desc>
+  <style>
+    .h { font: 600 15px Assistant, system-ui, sans-serif; fill: #313131; }
+    .box { font: 600 12px Assistant, system-ui, sans-serif; fill: #313131; }
+    .sub { font: 400 11px Assistant, system-ui, sans-serif; fill: #6b7280; }
+    .cost { font: 600 11px "JetBrains Mono", ui-monospace, monospace; }
+    .free { fill: #eef6f0; stroke: #9ec9ae; stroke-width: 1.2; }
+    .model { fill: #eaf3fb; stroke: #8fbfe0; stroke-width: 1.2; }
+    .src { fill: #f4f5f7; stroke: #cfd5dc; stroke-width: 1.2; }
+    .out { fill: #fff; stroke: #313131; stroke-width: 1.4; }
+    .arr { stroke: #98a2ad; stroke-width: 1.4; fill: none; marker-end: url(#a); }
+    .greencost { fill: #2f855a; }
+    .bluecost { fill: #1c6ea4; }
+    .legend { font: 400 11.5px Assistant, system-ui, sans-serif; fill: #515151; }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L8 4 L0 8 z" fill="#98a2ad"/>
+    </marker>
+  </defs>
+
+  <text class="h" x="0" y="16">Everything green is string work. Everything blue costs seconds per token.</text>
+
+  <!-- source -->
+  <rect class="src" x="0" y="36" width="170" height="54" rx="5"/>
+  <text class="box" x="14" y="58">PDF or arXiv source</text>
+  <text class="sub" x="14" y="76">14,000 words, ~30k tokens</text>
+
+  <rect class="src" x="0" y="112" width="170" height="54" rx="5"/>
+  <text class="box" x="14" y="134">Sections</text>
+  <text class="sub" x="14" y="152">heading + prose, back matter cut</text>
+
+  <path class="arr" d="M85 90 L85 108"/>
+
+  <!-- free column -->
+  <rect class="free" x="235" y="96" width="200" height="70" rx="5"/>
+  <text class="box" x="249" y="118">Section spine</text>
+  <text class="sub" x="249" y="136">first + last sentence of every</text>
+  <text class="sub" x="249" y="152">section, verbatim</text>
+  <text class="cost greencost" x="249" y="186">~50 ms, 0 model calls</text>
+
+  <rect class="free" x="235" y="250" width="200" height="70" rx="5"/>
+  <text class="box" x="249" y="272">Term candidates</text>
+  <text class="sub" x="249" y="290">16 phrases, each with a sentence</text>
+  <text class="sub" x="249" y="306">from the paper that defines it</text>
+  <text class="cost greencost" x="249" y="340">~50 ms, 0 model calls</text>
+
+  <path class="arr" d="M170 139 L231 131"/>
+  <path class="arr" d="M170 150 L231 280"/>
+
+  <!-- model column -->
+  <rect class="model" x="500" y="96" width="180" height="70" rx="5"/>
+  <text class="box" x="514" y="118">One model call</text>
+  <text class="sub" x="514" y="136">~2,900 tokens in</text>
+  <text class="sub" x="514" y="152">~500 tokens out</text>
+  <text class="cost bluecost" x="514" y="186">~3 minutes</text>
+
+  <rect class="model" x="500" y="250" width="180" height="70" rx="5"/>
+  <text class="box" x="514" y="272">One model call</text>
+  <text class="sub" x="514" y="290">~900 tokens in</text>
+  <text class="sub" x="514" y="306">~400 tokens out</text>
+  <text class="cost bluecost" x="514" y="340">~2 minutes</text>
+
+  <path class="arr" d="M435 131 L496 131"/>
+  <path class="arr" d="M435 285 L496 285"/>
+
+  <!-- outputs -->
+  <rect class="out" x="500" y="396" width="260" height="96" rx="5"/>
+  <text class="box" x="514" y="418">Summary, five named slots</text>
+  <text class="sub" x="514" y="436">The problem / The contribution /</text>
+  <text class="sub" x="514" y="452">How it works / What they measured /</text>
+  <text class="sub" x="514" y="468">Limits and assumptions</text>
+  <text class="sub" x="514" y="486">plus a glossary of 8 terms</text>
+
+  <path class="arr" d="M590 166 L590 392"/>
+  <path class="arr" d="M590 320 L590 392"/>
+
+  <!-- spine also shown to the reader -->
+  <rect class="out" x="0" y="396" width="260" height="96" rx="5"/>
+  <text class="box" x="14" y="418">Notes panel</text>
+  <text class="sub" x="14" y="436">the same spine, shown to the reader</text>
+  <text class="sub" x="14" y="452">one row per section, in the paper's</text>
+  <text class="sub" x="14" y="468">own words</text>
+  <text class="sub" x="14" y="486">what you read is what the model read</text>
+
+  <path class="arr" d="M300 170 L130 392"/>
+
+  <text class="legend" x="0" y="516">The paper is read end to end. Only a small, chosen slice of it is ever put through the model.</text>
+</svg>

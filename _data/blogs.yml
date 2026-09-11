@@ -36,6 +36,17 @@
           slug: polymorphic-onboarding-capability-matrix
 
 
+- title: On-Device AI
+  slug: on-device-ai
+  topics:
+    - type: series
+      title: "Summarizing long PDFs with a small on-device model"
+      posts:
+        - title: Summarizing a 15-page paper on a phone, without the 20 minute wait
+          slug: summarizing-big-pdfs-on-a-small-model
+        - title: "The Section Spine: a detailed write-up of the method"
+          slug: section-spine-method
+
 - title: AI Fundamentals
   slug: ai-fundamentals
   topics:

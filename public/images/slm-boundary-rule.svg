@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-labelledby="t d">
+  <title id="t">The first and last sentence of a section</title>
+  <desc id="d">A section of the GFS paper. The first sentence says what the section is about, the last sentence says what it concluded, and the middle is supporting detail. The spine keeps the first and the last.</desc>
+  <style>
+    .h { font: 600 15px Assistant, system-ui, sans-serif; fill: #313131; }
+    .sec { font: 600 12px "JetBrains Mono", ui-monospace, monospace; fill: #268bd2; }
+    .keep { font: 400 12.5px Assistant, system-ui, sans-serif; fill: #313131; }
+    .skip { font: 400 12.5px Assistant, system-ui, sans-serif; fill: #9aa3ad; }
+    .tag { font: 600 10px Assistant, system-ui, sans-serif; fill: #2f855a; letter-spacing: 0.04em; }
+    .tagskip { font: 600 10px Assistant, system-ui, sans-serif; fill: #9aa3ad; letter-spacing: 0.04em; }
+    .note { font: 400 12px Assistant, system-ui, sans-serif; fill: #6b7280; }
+    .band { fill: #eef6f0; }
+    .bandskip { fill: #f6f7f8; }
+  </style>
+
+  <text class="h" x="0" y="16">One section of the paper, as the spine reads it</text>
+
+  <rect class="band" x="0" y="32" width="600" height="48" rx="4"/>
+  <text class="sec" x="12" y="50">3.1 Leases and Mutation Order</text>
+  <text class="keep" x="12" y="70">A mutation is an operation that changes the contents or metadata of a chunk,</text>
+  <text class="tag" x="612" y="62">KEEP</text>
+
+  <rect class="bandskip" x="0" y="86" width="600" height="112" rx="4"/>
+  <text class="skip" x="12" y="106">such as a write or an append operation. Each mutation is performed at all</text>
+  <text class="skip" x="12" y="124">the chunk's replicas. We use leases to maintain a consistent mutation order</text>
+  <text class="skip" x="12" y="142">across replicas. The master grants a chunk lease to one of the replicas,</text>
+  <text class="skip" x="12" y="160">which we call the primary. The lease has an initial timeout of 60 seconds.</text>
+  <text class="skip" x="12" y="178">However, as long as the chunk is being mutated, the primary can request ...</text>
+  <text class="tagskip" x="612" y="138">SKIP</text>
+
+  <rect class="band" x="0" y="204" width="600" height="48" rx="4"/>
+  <text class="keep" x="12" y="224">These extension requests and grants are piggybacked on the HeartBeat</text>
+  <text class="keep" x="12" y="242">messages regularly exchanged between the master and all chunkservers.</text>
+  <text class="tag" x="612" y="234">KEEP</text>
+
+  <text class="note" x="0" y="284">The opening sentence names what the section is about. The closing sentence says where it landed.</text>
+  <text class="note" x="0" y="302">The middle is the argument for it, which a skim does not need.</text>
+  <text class="note" x="0" y="326">This is the rule HipoRank measured: section boundaries beat both plain centrality and lead bias.</text>
+</svg>
