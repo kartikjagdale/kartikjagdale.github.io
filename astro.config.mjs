@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
+import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
@@ -61,6 +62,21 @@ export default defineConfig({
     },
   ],
   markdown: {
+    processor: satteri({
+      hastPlugins: [
+        {
+          // Links to other sites open in a new tab, in every post.
+          name: 'external-links-in-new-tab',
+          element: {
+            filter: ['a'],
+            visit(node, ctx) {
+              const href = String(node.properties.href ?? '');
+              if (/^https?:/.test(href) && !href.startsWith(site)) ctx.setProperty(node, 'target', '_blank');
+            },
+          },
+        },
+      ],
+    }),
     shikiConfig: { theme: 'github-light' },
   },
 });
