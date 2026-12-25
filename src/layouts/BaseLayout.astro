@@ -104,7 +104,7 @@ const elsewhere = [
       <div class="wrap">
         <p>Kartik Jagdale, Amsterdam</p>
         <ul>
-          {elsewhere.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+          {elsewhere.map(({ href, label }) => <li><a href={href} target={href.startsWith('https:') ? '_blank' : undefined}>{label}</a></li>)}
         </ul>
       </div>
     </footer>
