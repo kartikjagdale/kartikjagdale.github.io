@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { introduction, notesSeparator, papers, type Paper } from '../../data/papers';
+import { formatDate } from '../../lib/posts';
+
+const notes = papers.filter((paper) => paper.hasNotes);
+const links = papers.filter((paper) => !paper.hasNotes);
+const lists: Paper[][] = [notes, links];
+---
+
+<BaseLayout title="Papershelf">
+  <main>
+    <h1>Papershelf</h1>
+    <p>{introduction}</p>
+    {
+      lists.map((list, i) => (
+        <>
+          {i === 1 && papers.length > 0 && <p>{notesSeparator}</p>}
+          {list.length > 0 && (
+            <ul>
+              {list.map((paper) => (
+                <li>
+                  {formatDate(new Date(paper.date))} : <a href={paper.url}>{paper.title}</a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </>
+      ))
+    }
+  </main>
+</BaseLayout>

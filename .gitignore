@@ -1,6 +1,5 @@
-**/.DS_Store
+.DS_Store
 .idea/
-Gemfile.lock
-_site/
-test.txt
-.jekyll-metadata
+node_modules/
+dist/
+.astro/

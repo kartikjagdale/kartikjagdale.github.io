@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout>
+<header>
+  <h1>Kartik Jagdale</h1>
+  <nav>
+    <ul>
+      <li>
+        <a href="https://www.linkedin.com/in/kartikjagdale/" target="_blank">LinkedIn</a>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <h2>About Me</h2>
+
+    <p>
+      Hi, I'm Kartik. Senior Frontend Engineer, 10+ years, based in Amsterdam.
+    </p>
+
+    <h4>Engineering with AI agents</h4>
+    <p>
+      Most of my recent curiosity has gone here and I have moved past the "Claude as autocomplete"
+      phase and started designing the workflow itself.
+    </p>
+    <p>
+      My test bed is a personal project with separate backend and frontend
+      repos. It has a custom MCP server (in Go) that exposes the backend's
+      schema (endpoints, types, auth) to the agents working on the frontend, so
+      the AI on one side can introspect the other without reading source code.
+    </p>
+    <p>
+      I started with a fixed chain of custom skills that every piece of work had
+      to go through. I have since retired it. Now the size of the work picks the
+      route:
+    </p>
+    <ul>
+      <li><strong>Small change:</strong> grill &gt; implement</li>
+      <li><strong>Feature:</strong> grill &gt; spec &gt; tickets &gt; build, one agent per ticket</li>
+      <li><strong>Large and unclear:</strong> settle the open decisions first, then follow the feature route</li>
+    </ul>
+    <p>
+      The part I care about most is that the agent that builds a ticket does not
+      get to judge it:
+    </p>
+    <p class="pipeline">
+      <span>build</span>
+      <span class="pipeline-arrow">></span>
+      <span>prove</span>
+      <span class="pipeline-arrow">></span>
+      <span>verify</span>
+      <span class="pipeline-arrow">></span>
+      <span>verdict</span>
+    </p>
+    <p>
+      The builder writes a proof under every acceptance checkbox: a command and
+      its result, or a screenshot. Then a second agent, on a different model,
+      re-runs the checks and writes the verdict into the ticket. A fail goes back
+      to the builder and a fresh verifier looks again. One ticket was sent back
+      seven times before it passed. A git hook refuses to mark a ticket done if
+      the proof is missing.
+    </p>
+    <p>
+      The planning skills are mostly
+      <a href="https://github.com/mattpocock/skills" target="_blank">Matt Pocock's</a>,
+      used as they come. The routing, the proof rule and the verifier are what I
+      added on top. I'm writing it up as a long-form blog post.
+    </p>
+    <p>
+      At work I apply the same playbook: GitLab MR review automation, agent
+      tools, custom skills, and hooks for internal workflows.
+    </p>
+
+    <h4>Kapila</h4>
+    <p>
+      I also built
+      <a href="https://play.google.com/store/apps/details?id=com.coderaga.kapila" target="_blank">Kapila</a>
+      with AI agents. It is an Android app for reading research papers and
+      articles, with a language model that runs on the phone itself. I wrote
+      about <a href="/blogs/on-device-ai/summarizing-big-pdfs-on-a-small-model">how it summarizes a long paper on a small model</a>.
+    </p>
+
+    <h4>Tech I lean on</h4>
+    <p>
+      Angular, TypeScript, RxJS, NgRx, Nx monorepo, Web Components, SCSS.
+      PostgreSQL and Go on the side-project side.
+    </p>
+
+    <h4>People side</h4>
+    <p>
+      I completed Google's
+      <a href="https://www.coursera.org/account/accomplishments/specialization/2Y4LLD6N0Q4D" target="_blank">People
+        Management Essentials</a> specialization on Coursera (SMART goals,
+      coaching, feedback, building team culture). Across roles I've mentored
+      juniors and interns, owned onboarding for new hires, run code reviews,
+      and prioritized P0 defects across teams. The people work matters to me
+      as much as the code.
+    </p>
+
+    <h4>Recent learning</h4>
+    <p>
+      Anthropic's <a href="https://verify.skilljar.com/c/8p89aw964v2z" target="_blank"><em>Claude Code in Action</em></a>: tool integration, context
+      management, MCP servers, custom hooks, and GitHub workflow automation.
+      Worth it if you're using Claude Code seriously.
+    </p>
+
+    <p>
+      More on the <a href="/blogs">Blogs</a> page, or grab the
+      <a href="/resume">Resume</a>.
+    </p>
+  </section>
+</main>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Resume">
+  <main>
+    <h1>Resume</h1>
+
+    <p>Latest resume (2026):</p>
+    <ul>
+      <li><a href="/public/Kartik_Jagdale_Resume_2026.pdf" target="_blank">View / Download PDF</a></li>
+    </ul>
+
+    <embed
+      class="resume"
+      src="/public/Kartik_Jagdale_Resume_2026.pdf#toolbar=0&navpanes=0&scrollbar=1"
+      type="application/pdf"
+    />
+
+    <hr />
+
+    <p><small>Archived: <a href="/public/Kartik_Jagdale_Resume_2023.pdf" target="_blank">Resume 2023 (PDF)</a></small></p>
+  </main>
+</BaseLayout>

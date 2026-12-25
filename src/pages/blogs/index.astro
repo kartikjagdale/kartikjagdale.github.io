@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { series } from '../../data/taxonomy';
+import { getPosts, groupByCategory, postPath } from '../../lib/posts';
+
+const groups = groupByCategory(await getPosts());
+---
+
+<BaseLayout title="Blogs">
+  <main>
+    <h1>Blogs</h1>
+    {
+      groups.map((group) => (
+        <section>
+          <h2>{group.title}</h2>
+          <ul>
+            {group.items.map((item) =>
+              item.kind === 'post' ? (
+                <li>
+                  <a href={postPath(item.post)}>{item.post.data.title}</a>
+                </li>
+              ) : (
+                <li>
+                  <strong>{series[item.id]}</strong>
+                  <ol>
+                    {item.posts.map((post) => (
+                      <li>
+                        <a href={postPath(post)}>{post.data.title}</a>
+                      </li>
+                    ))}
+                  </ol>
+                </li>
+              ),
+            )}
+          </ul>
+        </section>
+      ))
+    }
+  </main>
+</BaseLayout>

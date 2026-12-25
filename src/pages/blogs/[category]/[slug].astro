@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import PostLayout from '../../../layouts/PostLayout.astro';
+import { categoryOf, getPosts, seriesPosts, type Post } from '../../../lib/posts';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { category: categoryOf(post), slug: post.id.slice(post.id.indexOf('/') + 1) },
+    props: { post, siblings: post.data.series ? seriesPosts(posts, post.data.series.id) : [] },
+  }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+  siblings: Post[];
+}
+
+const { post, siblings } = Astro.props;
+const { Content } = await render(post);
+---
+
+<PostLayout post={post} siblings={siblings}>
+  <Content />
+</PostLayout>

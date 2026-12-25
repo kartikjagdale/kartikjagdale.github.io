@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+// The /pagefind/ files are written after `astro build`, so search works in a built site only.
+---
+
+<BaseLayout title="Search" description="Search the blog posts.">
+  <Fragment slot="head">
+    <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css" />
+    <script is:inline type="module" src="/pagefind/pagefind-component-ui.js"></script>
+  </Fragment>
+  <main class="search">
+    <h1>Search</h1>
+    <noscript><p>Search needs JavaScript. Every post is listed on the <a href="/blogs/">Blogs</a> page.</p></noscript>
+    <pagefind-input placeholder="Search posts"></pagefind-input>
+    <pagefind-summary></pagefind-summary>
+    <pagefind-results></pagefind-results>
+  </main>
+</BaseLayout>
