@@ -1,7 +1,8 @@
 ---
-permalink: /blogs/ai-fundamentals/how-ai-knows-when-to-stop-generating
-layout: post
-title: How does AI know when to stop generating?
+title: "How does AI know when to stop generating?"
+description: "Explains next-token prediction, sampling, and the four conditions that make an LLM stop generating: the EOS token, stop sequences, token limits and prompt constraints."
+date: 2026-06-03
+tags: ["ai", "llm"]
 ---
 
 A few weeks back I was giving a workshop on AI fundamentals. We were working through how an LLM predicts the next token and all of it. I was asked a question: "how does it (the LLM) know when to *stop*?"

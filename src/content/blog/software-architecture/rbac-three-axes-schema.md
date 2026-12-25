@@ -1,7 +1,11 @@
 ---
-permalink: /blogs/software-architecture/rbac-three-axes-schema
-layout: post
 title: "Three Axes: Tenant, Module, Hat"
+description: "Compares four database schemas for roles scoped by tenant and module, and settles on a junction table with one role per module for each membership."
+date: 2026-05-09
+tags: ["rbac", "access-control", "database-design"]
+series:
+  id: rbac-deep-dive
+  order: 2
 ---
 
 > Part 2 of 3. A series on multi-tenant, multi-module, multi-hat access control.

@@ -1,7 +1,8 @@
 ---
-permalink: /blogs/software-architecture/state-is-granular
-layout: post
-title: State is Granular
+title: "State is Granular"
+description: "Describes four kinds of state in a web application (local, remote, async and shared) as an alternative to treating all state as Redux state."
+date: 2023-03-02
+tags: ["state-management", "frontend"]
 ---
 
 <img src="/public/images/state-is-granular.png" width="50%"  height="50%" style="margin: 0 auto;"/>

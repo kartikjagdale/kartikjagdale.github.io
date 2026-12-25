@@ -1,7 +1,11 @@
 ---
-permalink: /blogs/on-device-ai/section-spine-method
-layout: post
 title: "The Section Spine: summarizing long scientific PDFs with a small on-device model"
+description: "An engineering report on the section spine method: deterministic sentence extraction, five-facet summaries and extracted key terms for long PDFs on a phone."
+date: 2026-09-11
+tags: ["on-device-ai", "summarization", "llm"]
+series:
+  id: small-model-pdf-summaries
+  order: 2
 ---
 
 *An engineering report on replacing model-driven document reading with deterministic extraction, in an offline Android reader. This is the detailed companion to [the shorter post](/blogs/on-device-ai/summarizing-big-pdfs-on-a-small-model).*

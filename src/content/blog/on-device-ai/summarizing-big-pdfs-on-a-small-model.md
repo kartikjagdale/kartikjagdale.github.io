@@ -1,7 +1,11 @@
 ---
-permalink: /blogs/on-device-ai/summarizing-big-pdfs-on-a-small-model
-layout: post
-title: Summarizing a 15-page paper on a phone, without the 20 minute wait
+title: "Summarizing a 15-page paper on a phone, without the 20 minute wait"
+description: "How an offline Android reader summarizes long papers on a small model by selecting section boundary sentences in code instead of having the model read the whole document."
+date: 2026-09-11
+tags: ["on-device-ai", "summarization", "llm"]
+series:
+  id: small-model-pdf-summaries
+  order: 1
 ---
 
 I have been building Kapila, an offline reader for arXiv papers and saved articles. Everything runs on the phone. No server, no API key, no network call once the paper is downloaded. The model is a small one, somewhere between one and four billion parameters depending on what the phone can hold, quantized to four bits, running on the CPU.

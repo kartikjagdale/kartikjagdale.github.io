@@ -1,7 +1,11 @@
 ---
-permalink: /blogs/software-architecture/polymorphic-onboarding-capability-matrix
-layout: post
 title: "Beyond Roles: Polymorphic Onboarding and the Capability Matrix"
+description: "Covers role-driven onboarding forms, which fields the owner and the staff member each fill in, and per-user permission grants layered on top of roles."
+date: 2026-05-09
+tags: ["rbac", "access-control", "onboarding"]
+series:
+  id: rbac-deep-dive
+  order: 3
 ---
 
 > Part 3 of 3. A series on multi-tenant, multi-module, multi-hat access control.

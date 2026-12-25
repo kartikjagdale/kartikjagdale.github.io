@@ -1,7 +1,11 @@
 ---
-permalink: /blogs/software-architecture/where-rbac-breaks
-layout: post
 title: "Where RBAC Breaks: A Small-Business Story"
+description: "A small-business story showing where one role per user breaks down for people with several jobs across several parts of a product."
+date: 2026-05-09
+tags: ["rbac", "access-control", "saas"]
+series:
+  id: rbac-deep-dive
+  order: 1
 ---
 
 > Part 1 of 3. A series on multi-tenant, multi-module, multi-hat access control.

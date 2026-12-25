@@ -1,7 +1,8 @@
 ---
-permalink: /blogs/javascript-brain-boosters/promise-all-polyfill
-layout: post
-title: Promise.all polyfill
+title: "Promise.all polyfill"
+description: "A JavaScript implementation of Promise.all(), with its requirements and example runs for the resolved and rejected cases."
+date: 2023-02-25
+tags: ["javascript", "promises"]
 ---
 
 ### Problem Statement

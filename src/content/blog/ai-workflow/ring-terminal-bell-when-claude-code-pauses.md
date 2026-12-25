@@ -1,7 +1,8 @@
 ---
-permalink: /blogs/ai-workflow/ring-terminal-bell-when-claude-code-pauses
-layout: post
-title: How to ring the terminal bell when Claude Code pauses and is waiting for the user to approve a tool use or is waiting for next instructions
+title: "How to ring the terminal bell when Claude Code pauses and is waiting for the user to approve a tool use or is waiting for next instructions"
+description: "Configure Claude Code Stop and Notification hooks to play macOS system sounds when it finishes a turn or needs your attention."
+date: 2026-05-16
+tags: ["claude-code", "hooks", "macos"]
 ---
 
 ### The Problem

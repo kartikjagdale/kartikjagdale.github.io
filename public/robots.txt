@@ -64,3 +64,5 @@ Disallow: /
 
 User-agent: DataForSeoBot
 Disallow: /
+
+Sitemap: https://kartikjagdale.github.io/sitemap-index.xml
