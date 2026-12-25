@@ -4,43 +4,39 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What This Is
 
-Personal website and blog hosted at https://kartikjagdale.github.io/ — a Jekyll site deployed via GitHub Pages.
+Personal website and blog at https://kartikjagdale.github.io/ — a static Astro site, strict TypeScript, deployed to GitHub Pages by GitHub Actions.
 
-## Development
-
-Run locally with Docker:
+## Commands
 
 ```bash
-docker-compose up
+pnpm install
+pnpm dev          # http://localhost:4321
+pnpm check        # astro check
+pnpm build        # astro build, then the Pagefind index
+pnpm check:site   # old URLs and internal links in dist/
 ```
 
-Site available at http://localhost:4000. Live-reloads on file changes (uses `--force_polling`).
-
-No test suite, linter, or build step beyond Jekyll itself. The `github-pages` gem handles all Jekyll plugin dependencies.
+Run `pnpm check && pnpm build && pnpm check:site` before committing. CI runs the same.
 
 ## Architecture
 
-**Jekyll static site** using Liquid templates. No JavaScript framework, no bundler.
+- `src/content/blog/<category>/<slug>.md` — posts; schema in `src/content.config.ts`
+- `src/data/taxonomy.ts` — category and series titles; key order is the blog index order
+- `src/data/papers.ts` — papershelf entries
+- `src/layouts/` — `BaseLayout.astro` (head, header, nav), `PostLayout.astro` (date, reading time, series navigation)
+- `src/pages/` — routes. The homepage content is in `index.astro`
+- `src/styles/global.css` — the one site stylesheet
+- `public/` — copied unchanged
 
-- `_config.yml` — site metadata, permalink style, front-matter defaults (assigns `section`/`subsection` values by path)
-- `_layouts/` — template hierarchy: `default.html` (shell + sidebar) → `post.html`, `blogs.html`, `page.html`, `papershelf.html`
-- `_includes/` — `head.html` (assets/meta), `sidebar.html` (navigation)
-- `_data/` — YAML data files that drive content listings:
-  - `blogs.yml` — blog index structure (categories → topics, supports `type: series` for ordered multi-post series)
-  - `papershelf.yml` — reading list config
-  - `sections.yml` — top-level section definitions
-- `blogs/` — blog posts as Markdown files, organized by category subdirectory (`ai-workflow/`, `software-architecture/`, `javascript-brain-boosters/`, etc.)
-- `public/` — static assets (favicon, PDFs)
+## Rules
 
-## Adding a New Blog Post
+- URLs must not change. `build.format: 'preserve'` makes `x.astro` build `x.html` and `x/index.astro` build `x/index.html`; `scripts/legacy-urls.txt` lists what must keep resolving.
+- `public/public/x` is served at `/public/x`.
+- `public/kapila-legal/index.html` is an app's published privacy policy. Change it only when asked.
+- Light mode only: no dark values and no `prefers-color-scheme` rules (the privacy policy keeps its own).
+- No JavaScript on ordinary pages. `/search` is the only page that loads any.
+- `compressHTML` stays `true`; Astro's default drops the spaces between text and inline elements.
 
-1. Create a Markdown file in `blogs/<category>/` with a numeric prefix (e.g., `0_slug-name.md`)
-2. Add front matter with `permalink`, `layout: post`, and `title`
-3. Register the post in `_data/blogs.yml` under the appropriate section — for standalone posts add a `{ title, slug }` entry; for series posts add under a `type: series` block with ordered `posts` array
+## Adding a Post
 
-## Key Conventions
-
-- Blog file naming: `<number>_<slug>.md` (number is ordering within category)
-- Permalinks are explicit in front matter: `/blogs/<category>/<slug>`
-- The sidebar description is split into two lines (`description_line1`, `description_line2` in `_config.yml`) for layout control
-- Front-matter defaults in `_config.yml` auto-assign `section: blogs` and `subsection` based on file path
+Create `src/content/blog/<category>/<slug>.md` with `title`, `description`, `date`, `tags` and optionally `updated` and `series: { id, order }`. A new category or series needs a title in `src/data/taxonomy.ts`. There is no index file to edit.

@@ -13,30 +13,59 @@ Covers technical and non-technical writing across AI/ML, system design, software
 
 ## Running Locally
 
-Requires Docker and Docker Compose.
+Built with [Astro](https://astro.build). Requires Node 24 (22.23.4 or newer works) and pnpm 9.
 
 ```bash
-git clone https://github.com/kartikjagdale/kartikjagdale.github.io.git
-cd kartikjagdale.github.io
-docker-compose up
+pnpm install
+pnpm dev          # http://localhost:4321
 ```
 
-Open **http://localhost:4000** in your browser. Changes to source files reload automatically.
+| Command | What it does |
+| --- | --- |
+| `pnpm check` | Type-check |
+| `pnpm build` | Build `dist/` and the search index |
+| `pnpm preview` | Serve `dist/` |
+| `pnpm check:site` | Check old URLs and internal links in `dist/` |
+
+Search works in a built site (`pnpm build && pnpm preview`), not in `pnpm dev`.
+
+## Adding a Post
+
+1. Create `src/content/blog/<category>/<slug>.md`. It is published at `/blogs/<category>/<slug>`.
+2. Add front matter:
+
+   ```yaml
+   ---
+   title: "Post title"
+   description: "One factual sentence."
+   date: 2026-01-31
+   updated: 2026-02-15   # optional
+   tags: ["rbac"]
+   series:               # optional
+     id: rbac-deep-dive
+     order: 4
+   ---
+   ```
+
+3. A new category or series needs a title in `src/data/taxonomy.ts`.
+
+The blog index, series navigation, feed, sitemap and search pick the post up on their own.
 
 ## Project Structure
 
 ```
-_config.yml       → Jekyll site configuration
-_layouts/         → HTML layout templates
-_includes/        → Reusable partials
-blogs/            → Blog post source files
-public/           → Static assets (CSS, images, PDFs)
-index.html        → Homepage
-Dockerfile        → Docker image for local development
-docker-compose.yml → Local dev service config
-Gemfile           → Ruby gem dependencies
-robots.txt        → AI crawler block rules
+src/content/blog/   → Posts
+src/data/           → Site details, category and series titles, papers
+src/layouts/        → Page shell and post layout
+src/pages/          → Routes
+src/styles/         → Stylesheet
+public/             → Files copied as they are (public/public/x is served at /public/x)
+scripts/            → Site check and the list of URLs that must keep working
 ```
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds, checks and deploys to GitHub Pages. Pull requests are built and checked only. The repository's Pages source must be set to **GitHub Actions**.
 
 ## License
 
