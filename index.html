@@ -28,40 +28,60 @@ title: Home
       phase and started designing the workflow itself.
     </p>
     <p>
-      On the side, I have built a custom MCP server (in Go) that exposes the
-      backend's schema (endpoints, types, auth) to the frontend agents in a
-      sibling repo, so the AI on one side can introspect the other without
-      reading source code.
+      My test bed is a personal project with separate backend and frontend
+      repos. It has a custom MCP server (in Go) that exposes the backend's
+      schema (endpoints, types, auth) to the agents working on the frontend, so
+      the AI on one side can introspect the other without reading source code.
     </p>
     <p>
-      I also wrote 10 Claude Code skills that orchestrate work as a pipeline:
+      I started with a fixed chain of custom skills that every piece of work had
+      to go through. I have since retired it. Now the size of the work picks the
+      route:
+    </p>
+    <ul>
+      <li><strong>Small change:</strong> grill &gt; implement</li>
+      <li><strong>Feature:</strong> grill &gt; spec &gt; tickets &gt; build, one agent per ticket</li>
+      <li><strong>Large and unclear:</strong> settle the open decisions first, then follow the feature route</li>
+    </ul>
+    <p>
+      The part I care about most is that the agent that builds a ticket does not
+      get to judge it:
     </p>
     <p class="pipeline">
-      <span>orient</span>
+      <span>build</span>
       <span class="pipeline-arrow">></span>
-      <span>brainstorm</span>
+      <span>prove</span>
       <span class="pipeline-arrow">></span>
-      <span>groom</span>
+      <span>verify</span>
       <span class="pipeline-arrow">></span>
-      <span>execute</span>
-      <span class="pipeline-arrow">></span>
-      <span>spawn-epic</span>
+      <span>verdict</span>
     </p>
     <p>
-      A PreToolUse hook blocks commits when the phase gate
-      (build, test, lint) fails, and 13 per-module <code>CLAUDE.md</code>
-      files auto-load whenever an agent descends into the right folder.
+      The builder writes a proof under every acceptance checkbox: a command and
+      its result, or a screenshot. Then a second agent, on a different model,
+      re-runs the checks and writes the verdict into the ticket. A fail goes back
+      to the builder and a fresh verifier looks again. One ticket was sent back
+      seven times before it passed. A git hook refuses to mark a ticket done if
+      the proof is missing.
     </p>
     <p>
-      The whole thing runs on a stateless context-engineering pattern I
-      designed: state lives in the filesystem (folder = state), logs are
-      append-only, and a two-layer constitution (workspace plus epic) keeps
-      multiple initiatives from drifting. I'm writing it up as a long-form
-      blog post.
+      The planning skills are mostly
+      <a href="https://github.com/mattpocock/skills" target="_blank">Matt Pocock's</a>,
+      used as they come. The routing, the proof rule and the verifier are what I
+      added on top. I'm writing it up as a long-form blog post.
     </p>
     <p>
       At work I apply the same playbook: GitLab MR review automation, agent
       tools, custom skills, and hooks for internal workflows.
+    </p>
+
+    <h4>Kapila</h4>
+    <p>
+      I also built
+      <a href="https://play.google.com/store/apps/details?id=com.coderaga.kapila" target="_blank">Kapila</a>
+      with AI agents. It is an Android app for reading research papers and
+      articles, with a language model that runs on the phone itself. I wrote
+      about <a href="/blogs/on-device-ai/summarizing-big-pdfs-on-a-small-model">how it summarizes a long paper on a small model</a>.
     </p>
 
     <h4>Tech I lean on</h4>
