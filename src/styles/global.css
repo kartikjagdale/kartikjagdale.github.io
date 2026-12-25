@@ -3,7 +3,8 @@
  * blue, yellow and red accents. Light mode only.
  */
 :root {
-  color-scheme: light;
+  /* `only` asks browsers not to darken the page themselves. */
+  color-scheme: only light;
   --bg: #ffffff;
   --fg: #16303f;
   --muted: #516572;
