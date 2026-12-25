@@ -38,23 +38,10 @@ title: Home
       to go through. I have since retired it. Now the size of the work picks the
       route:
     </p>
-    <ul>
-      <li><strong>Small change:</strong> grill &gt; implement</li>
-      <li><strong>Feature:</strong> grill &gt; spec &gt; tickets &gt; build, one agent per ticket</li>
-      <li><strong>Large and unclear:</strong> settle the open decisions first, then follow the feature route</li>
-    </ul>
+{% include workflow-diagram.html %}
     <p>
       The part I care about most is that the agent that builds a ticket does not
-      get to judge it:
-    </p>
-    <p class="pipeline">
-      <span>build</span>
-      <span class="pipeline-arrow">></span>
-      <span>prove</span>
-      <span class="pipeline-arrow">></span>
-      <span>verify</span>
-      <span class="pipeline-arrow">></span>
-      <span>verdict</span>
+      get to judge it.
     </p>
     <p>
       The builder writes a proof under every acceptance checkbox: a command and

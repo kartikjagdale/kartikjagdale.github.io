@@ -1,0 +1,102 @@
+<figure class="workflow">
+<div class="workflow-scroll" tabindex="0" role="region" aria-label="Agent workflow diagram">
+<svg viewBox="0 0 1000 574" role="img" aria-label="Agent workflow. A router skill called next picks the route. A large unclear block goes to wayfinder, which resolves decision tickets until the route is clear and then feeds to-spec. A feature goes to grill-with-docs, to-spec and to-tickets in one session. Each ticket is then handled by one agent launched from the main session: it implements, proves each acceptance box, and launches a verifier on the other model, which writes a verdict. A FAIL loops back to the builder; a PASS closes the ticket with one short report for your review, and the next unblocked ticket starts. A retro closes each feature.">
+  <defs>
+    <marker id="wf-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8z" class="d-head"/></marker>
+  </defs>
+
+  <rect x="40" y="12" width="24" height="15" rx="3" class="d-own"/>
+  <text x="73" y="24" class="d-cap">custom-built</text>
+  <circle cx="186" cy="20" r="4.5" class="d-gate"/>
+  <text x="197" y="24" class="d-cap">you are needed</text>
+
+  <rect x="40" y="56" width="170" height="44" rx="6" class="d-own"/>
+  <text x="125" y="83" text-anchor="middle" class="d-label">next</text>
+  <text x="255" y="74" text-anchor="middle" class="d-cap">large, unclear</text>
+  <line x1="210" y1="84" x2="328" y2="84" class="d-line" marker-end="url(#wf-arrow)"/>
+
+  <rect x="300" y="38" width="670" height="96" rx="8" class="d-group"/>
+  <text x="314" y="57" class="d-title">Large, unclear block only · one decision per session</text>
+  <rect x="330" y="66" width="150" height="36" rx="6" class="d-box"/>
+  <rect x="540" y="66" width="170" height="36" rx="6" class="d-box"/>
+  <text x="405" y="89" text-anchor="middle" class="d-label">wayfinder</text>
+  <text x="625" y="89" text-anchor="middle" class="d-label">decision tickets</text>
+  <line x1="480" y1="84" x2="538" y2="84" class="d-line" marker-end="url(#wf-arrow)"/>
+  <text x="726" y="81" class="d-cap">research, prototype or grilling,</text>
+  <text x="726" y="95" class="d-cap">until the route is clear</text>
+  <circle cx="730" cy="113" r="4" class="d-gate"/>
+  <text x="739" y="117" class="d-you">each decision</text>
+
+  <line x1="125" y1="100" x2="125" y2="196" class="d-line" marker-end="url(#wf-arrow)"/>
+  <text x="135" y="146" class="d-cap">a feature, or a small change</text>
+  <line x1="625" y1="102" x2="625" y2="196" class="d-line" marker-end="url(#wf-arrow)"/>
+  <text x="635" y="154" class="d-cap">route clear: the decisions become a spec</text>
+
+  <rect x="30" y="168" width="940" height="124" rx="8" class="d-group"/>
+  <text x="956" y="187" text-anchor="end" class="d-title">Planning · one session per feature</text>
+  <rect x="110" y="198" width="170" height="44" rx="6" class="d-box"/>
+  <rect x="540" y="198" width="170" height="44" rx="6" class="d-box"/>
+  <rect x="780" y="198" width="170" height="44" rx="6" class="d-box"/>
+  <text x="195" y="225" text-anchor="middle" class="d-label">grill-with-docs</text>
+  <text x="625" y="225" text-anchor="middle" class="d-label">to-spec</text>
+  <text x="865" y="225" text-anchor="middle" class="d-label">to-tickets</text>
+  <line x1="280" y1="220" x2="538" y2="220" class="d-line" marker-end="url(#wf-arrow)"/>
+  <text x="409" y="212" text-anchor="middle" class="d-cap">same session, nothing re-read</text>
+  <line x1="710" y1="220" x2="778" y2="220" class="d-line" marker-end="url(#wf-arrow)"/>
+
+  <text x="195" y="260" text-anchor="middle" class="d-cap">writes GLOSSARY.md and ADRs</text>
+  <circle cx="146" cy="270" r="4" class="d-gate"/>
+  <text x="155" y="274" class="d-you">answer each round</text>
+  <text x="625" y="260" text-anchor="middle" class="d-cap">one spec per feature: names the</text>
+  <text x="625" y="274" text-anchor="middle" class="d-cap">surfaces and the test seams</text>
+  <text x="865" y="260" text-anchor="middle" class="d-cap">vertical slices across BE and FE</text>
+  <circle cx="801" cy="270" r="4" class="d-gate"/>
+  <text x="810" y="274" class="d-you">approve the breakdown</text>
+
+  <line x1="500" y1="292" x2="500" y2="330" class="d-line" marker-end="url(#wf-arrow)"/>
+  <text x="512" y="316" class="d-cap">tickets, worked blockers first</text>
+
+  <text x="30" y="324" class="d-title">Build · one agent per ticket, back to the main session once</text>
+  <rect x="30" y="332" width="940" height="166" rx="8" class="d-group"/>
+  <rect x="60"  y="372" width="140" height="44" rx="6" class="d-box"/>
+  <rect x="240" y="372" width="150" height="44" rx="6" class="d-own"/>
+  <rect x="430" y="372" width="170" height="44" rx="6" class="d-own"/>
+  <rect x="640" y="372" width="130" height="44" rx="6" class="d-own"/>
+  <rect x="810" y="372" width="140" height="44" rx="6" class="d-box"/>
+  <text x="130" y="399" text-anchor="middle" class="d-label">implement</text>
+  <text x="315" y="399" text-anchor="middle" class="d-label">prove each box</text>
+  <text x="515" y="399" text-anchor="middle" class="d-label">ticket-verifier</text>
+  <text x="705" y="399" text-anchor="middle" class="d-label">verdict</text>
+  <text x="880" y="399" text-anchor="middle" class="d-label">report</text>
+  <line x1="200" y1="394" x2="238" y2="394" class="d-line" marker-end="url(#wf-arrow)"/>
+  <line x1="390" y1="394" x2="428" y2="394" class="d-line" marker-end="url(#wf-arrow)"/>
+  <line x1="600" y1="394" x2="638" y2="394" class="d-line" marker-end="url(#wf-arrow)"/>
+  <line x1="770" y1="394" x2="808" y2="394" class="d-line" marker-end="url(#wf-arrow)"/>
+
+  <polyline points="705,372 705,356 130,356 130,370" class="d-dash" marker-end="url(#wf-arrow)"/>
+  <text x="417" y="349" text-anchor="middle" class="d-cap">FAIL: fix, prove again, launch a fresh verifier</text>
+
+  <text x="130" y="434" text-anchor="middle" class="d-cap">ticket-sonnet or ticket-opus:</text>
+  <text x="130" y="448" text-anchor="middle" class="d-cap">test-first, gates, commits</text>
+  <text x="315" y="434" text-anchor="middle" class="d-cap">a Proof line under every box,</text>
+  <text x="315" y="448" text-anchor="middle" class="d-cap">browser checks by a skill</text>
+  <text x="515" y="434" text-anchor="middle" class="d-cap">the other model re-runs gates,</text>
+  <text x="515" y="448" text-anchor="middle" class="d-cap">re-checks boxes, code-review</text>
+  <text x="705" y="434" text-anchor="middle" class="d-cap">written in the ticket; a hook</text>
+  <text x="705" y="448" text-anchor="middle" class="d-cap">blocks done without a PASS</text>
+  <text x="880" y="434" text-anchor="middle" class="d-cap">one short report per ticket</text>
+  <circle cx="826" cy="444" r="4" class="d-gate"/>
+  <text x="835" y="448" class="d-you">review the ticket</text>
+
+  <polyline points="950,394 960,394 960,484 44,484 44,394 58,394" class="d-line" marker-end="url(#wf-arrow)"/>
+  <text x="500" y="477" text-anchor="middle" class="d-cap">next unblocked ticket</text>
+
+  <line x1="500" y1="498" x2="500" y2="518" class="d-line" marker-end="url(#wf-arrow)"/>
+  <rect x="415" y="520" width="170" height="40" rx="6" class="d-box"/>
+  <text x="500" y="545" text-anchor="middle" class="d-label">retro</text>
+  <text x="600" y="537" class="d-cap">after a feature: turns mistakes into</text>
+  <text x="600" y="551" class="d-cap">lint checks and written standards</text>
+</svg>
+</div>
+<figcaption>Green boxes are the parts I built. Plain boxes are upstream skills, used as they come. A small change skips the spec and the tickets and is built in the grilling session. The dashed line is the fix loop inside one ticket.<span class="workflow-hint"> Scroll the diagram sideways to see all of it.</span></figcaption>
+</figure>
