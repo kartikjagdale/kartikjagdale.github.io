@@ -26,6 +26,7 @@ Run `pnpm check && pnpm build && pnpm check:site` before committing. CI runs the
 - `src/layouts/` — `BaseLayout.astro` (head, header, nav), `PostLayout.astro` (date, reading time, series navigation)
 - `src/pages/` — routes. The homepage content is in `index.astro`
 - `src/styles/global.css` — the one site stylesheet
+- `src/components/WorkflowDiagram.astro` — the homepage SVG diagram and its styles
 - `public/` — copied unchanged
 
 ## Rules

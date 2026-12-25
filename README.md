@@ -57,6 +57,7 @@ The blog index, series navigation, feed, sitemap and search pick the post up on 
 src/content/blog/   → Posts
 src/data/           → Site details, category and series titles, papers
 src/layouts/        → Page shell and post layout
+src/components/     → Homepage workflow diagram
 src/pages/          → Routes
 src/styles/         → Stylesheet
 public/             → Files copied as they are (public/public/x is served at /public/x)
