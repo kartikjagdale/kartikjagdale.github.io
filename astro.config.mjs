@@ -24,8 +24,25 @@ export default defineConfig({
       },
     }),
   ],
-  // Used by the homepage diagram. Downloaded at build time and served from this site.
+  // Atkinson Hyperlegible is the site's typeface; IBM Plex is only for the workflow diagram.
+  // Downloaded at build time and served from this site.
   fonts: [
+    {
+      provider: fontProviders.google(),
+      name: 'Atkinson Hyperlegible Next',
+      cssVariable: '--font-atkinson',
+      weights: ['400 800'],
+      styles: ['normal', 'italic'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.google(),
+      name: 'Atkinson Hyperlegible Mono',
+      cssVariable: '--font-atkinson-mono',
+      weights: ['400 700'],
+      styles: ['normal'],
+      fallbacks: ['ui-monospace', 'Menlo', 'monospace'],
+    },
     {
       provider: fontProviders.google(),
       name: 'IBM Plex Sans',

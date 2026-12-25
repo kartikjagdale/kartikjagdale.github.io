@@ -1,110 +1,397 @@
 ---
-import { Font } from 'astro:assets';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import WorkflowDiagram from '../components/WorkflowDiagram.astro';
+import Bot from '../components/Bot.astro';
+import kapila from '../assets/kapila-explain.webp';
+import { categories, series } from '../data/taxonomy';
+import { categoryOf, formatDate, getPosts, postPath, seriesPosts } from '../lib/posts';
+
+const posts = await getPosts();
+
+/** Newest first. A series is one entry, so it does not crowd out everything else. */
+const writing = posts
+  .filter((post) => (post.data.series?.order ?? 1) === 1)
+  .reverse()
+  .slice(0, 5)
+  .map((post) => {
+    const id = post.data.series?.id;
+    return {
+      href: postPath(post),
+      title: id ? series[id] : post.data.title,
+      description: post.data.description,
+      date: post.data.date,
+      category: categories[categoryOf(post)],
+      parts: id ? seriesPosts(posts, id).length : 0,
+    };
+  });
+
+const jobs = [
+  { years: '2024 to now', company: 'Zivver', role: 'Senior Software Engineer', place: 'Amsterdam' },
+  { years: '2023 to 2024', company: 'Synechron', role: 'Lead, Technology', place: 'Pune' },
+  { years: '2022 to 2023', company: 'Novisto', role: 'Senior Frontend Developer, contract', place: 'Montreal' },
+  { years: '2019 to 2022', company: 'Coditas', role: 'Frontend Engineer', place: 'Pune' },
+  { years: '2018 to 2019', company: 'Jombay', role: 'Frontend Engineer', place: 'Pune' },
+  { years: '2016 to 2018', company: 'Aviabird', role: 'Full Stack Developer', place: 'Pune' },
+];
 ---
 
-<BaseLayout>
-<Fragment slot="head">
-  <Font cssVariable="--font-plex-sans" />
-  <Font cssVariable="--font-plex-mono" />
-</Fragment>
-<header>
-  <h1>Kartik Jagdale</h1>
-  <nav>
-    <ul>
-      <li>
-        <a href="https://www.linkedin.com/in/kartikjagdale/" target="_blank">LinkedIn</a>
-      </li>
-    </ul>
-  </nav>
-</header>
+<BaseLayout wide>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1>Hi, I'm Kartik.</h1>
+          <p class="lede">
+            I'm a senior frontend engineer in Amsterdam. I've been building web apps for more than ten years,
+            mostly in Angular and TypeScript.
+          </p>
+          <p>
+            Lately I've been working out how to get software I can trust out of AI agents. I also built an
+            Android app with a language model that runs on the phone. I write about what I learn here.
+          </p>
+          <p class="hero-links">
+            <a class="button" href="/blogs/">Read the blog</a>
+            <a href="/resume">Resume</a>
+            <a href="https://www.linkedin.com/in/kartikjagdale/">LinkedIn</a>
+            <a href="https://github.com/kartikjagdale">GitHub</a>
+          </p>
+        </div>
+        <div class="hero-bot">
+          <Bot />
+        </div>
+      </div>
+      <div class="pole"></div>
+    </section>
 
-<main>
-  <section>
-    <h2>About Me</h2>
+    <section class="wrap" aria-labelledby="writing">
+      <h2 id="writing">Recent writing</h2>
+      <ul class="writing">
+        {
+          writing.map((item) => (
+            <li>
+              <p class="post-meta">
+                <time datetime={item.date.toISOString().slice(0, 10)}>{formatDate(item.date)}</time>
+                <span>{item.category}</span>
+              </p>
+              <div>
+                <h3>
+                  <a href={item.href}>{item.title}</a>
+                </h3>
+                <p>
+                  {item.parts > 1 && <strong>{item.parts} parts. </strong>}
+                  {item.description}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <p><a href="/blogs/">All posts</a></p>
+    </section>
 
-    <p>
-      Hi, I'm Kartik. Senior Frontend Engineer, 10+ years, based in Amsterdam.
-    </p>
+    <section class="wrap" aria-labelledby="building">
+      <h2 id="building">What I'm building</h2>
+      <div class="building">
+        <article>
+          <div class="shot shot-kapila">
+            <Image src={kapila} alt="Kapila explaining a highlighted passage from a research paper in plain language" width={810} />
+          </div>
+          <h3>Kapila</h3>
+          <p>
+            An Android app for reading research papers and articles. Select a passage you don't understand and a small
+            language model on your phone explains it in plain words.
+          </p>
+          <p>
+            <a href="https://play.google.com/store/apps/details?id=com.coderaga.kapila">Kapila on Google Play</a>
+          </p>
+        </article>
+        <article>
+          <div class="shot shot-ticket" aria-hidden="true">
+            <p><b>Build</b> One agent writes the code.</p>
+            <p><b>Prove</b> It shows evidence for every checkbox.</p>
+            <p><b>Verify</b> A second agent, on another model, checks it.</p>
+          </div>
+          <h3>A workflow for AI agents</h3>
+          <p>
+            The agent that builds a feature doesn't get to say it's done. A second one checks the work first. One ticket
+            was sent back seven times before it passed.
+          </p>
+          <p><a href="/workflow">See how the workflow works</a></p>
+        </article>
+      </div>
+    </section>
 
-    <h4>Engineering with AI agents</h4>
-    <p>
-      Most of my recent curiosity has gone here and I have moved past the "Claude as autocomplete"
-      phase and started designing the workflow itself.
-    </p>
-    <p>
-      My test bed is a personal project with separate backend and frontend
-      repos. It has a custom MCP server (in Go) that exposes the backend's
-      schema (endpoints, types, auth) to the agents working on the frontend, so
-      the AI on one side can introspect the other without reading source code.
-    </p>
-    <p>
-      I started with a fixed chain of custom skills that every piece of work had
-      to go through. I have since retired it. Now the size of the work picks the
-      route:
-    </p>
-    <WorkflowDiagram />
-    <p>
-      The part I care about most is that the agent that builds a ticket does not
-      get to judge it.
-    </p>
-    <p>
-      The builder writes a proof under every acceptance checkbox: a command and
-      its result, or a screenshot. Then a second agent, on a different model,
-      re-runs the checks and writes the verdict into the ticket. A fail goes back
-      to the builder and a fresh verifier looks again. One ticket was sent back
-      seven times before it passed. A git hook refuses to mark a ticket done if
-      the proof is missing.
-    </p>
-    <p>
-      The planning skills are mostly
-      <a href="https://github.com/mattpocock/skills" target="_blank">Matt Pocock's</a>,
-      used as they come. The routing, the proof rule and the verifier are what I
-      added on top. I'm writing it up as a long-form blog post.
-    </p>
-    <p>
-      At work I apply the same playbook: GitLab MR review automation, agent
-      tools, custom skills, and hooks for internal workflows.
-    </p>
-
-    <h4>Kapila</h4>
-    <p>
-      I also built
-      <a href="https://play.google.com/store/apps/details?id=com.coderaga.kapila" target="_blank">Kapila</a>
-      with AI agents. It is an Android app for reading research papers and
-      articles, with a language model that runs on the phone itself. I wrote
-      about <a href="/blogs/on-device-ai/summarizing-big-pdfs-on-a-small-model">how it summarizes a long paper on a small model</a>.
-    </p>
-
-    <h4>Tech I lean on</h4>
-    <p>
-      Angular, TypeScript, RxJS, NgRx, Nx monorepo, Web Components, SCSS.
-      PostgreSQL and Go on the side-project side.
-    </p>
-
-    <h4>People side</h4>
-    <p>
-      I completed Google's
-      <a href="https://www.coursera.org/account/accomplishments/specialization/2Y4LLD6N0Q4D" target="_blank">People
-        Management Essentials</a> specialization on Coursera (SMART goals,
-      coaching, feedback, building team culture). Across roles I've mentored
-      juniors and interns, owned onboarding for new hires, run code reviews,
-      and prioritized P0 defects across teams. The people work matters to me
-      as much as the code.
-    </p>
-
-    <h4>Recent learning</h4>
-    <p>
-      Anthropic's <a href="https://verify.skilljar.com/c/8p89aw964v2z" target="_blank"><em>Claude Code in Action</em></a>: tool integration, context
-      management, MCP servers, custom hooks, and GitHub workflow automation.
-      Worth it if you're using Claude Code seriously.
-    </p>
-
-    <p>
-      More on the <a href="/blogs">Blogs</a> page, or grab the
-      <a href="/resume">Resume</a>.
-    </p>
-  </section>
-</main>
+    <section class="wrap about" aria-labelledby="about">
+      <div>
+        <h2 id="about">A bit more about me</h2>
+        <p>
+          I started out in Pune writing Ruby on Rails and Elixir, then moved to the frontend and stayed. A lot of my
+          work since has been moving large apps from old AngularJS to modern Angular, and building web components that
+          other teams use.
+        </p>
+        <p>
+          I like the people side as much as the code. I've mentored juniors and interns, helped new hires settle in,
+          and finished Google's
+          <a href="https://www.coursera.org/account/accomplishments/specialization/2Y4LLD6N0Q4D">People Management Essentials</a>.
+        </p>
+        <p>
+          The best way to reach me is <a href="https://www.linkedin.com/in/kartikjagdale/">LinkedIn</a>.
+        </p>
+      </div>
+      <div>
+        <h3>Where I've worked</h3>
+        <ul class="jobs">
+          {
+            jobs.map((job) => (
+              <li>
+                <span class="years">{job.years}</span>
+                <span>
+                  <strong>{job.company}</strong>, {job.place}
+                  <br />
+                  {job.role}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </section>
+  </main>
 </BaseLayout>
+
+<style>
+  .hero {
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .hero-text {
+    padding-block: 2rem 3rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 6.4vw, 4.75rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-text p {
+    max-width: 33rem;
+  }
+
+  .hero-text .lede {
+    font-size: 1.4rem;
+    line-height: 1.45;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .button {
+    padding: 0.7rem 1.3rem;
+    background: var(--fg);
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+  }
+
+  .button:hover {
+    background: var(--link);
+  }
+
+  /* The bot stands on the pole, so it sits flush with the bottom of the hero. */
+  .hero-bot {
+    align-self: end;
+    justify-self: center;
+    width: min(27rem, 88%);
+    padding-top: 2rem;
+  }
+
+  .writing,
+  .jobs {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  section[aria-labelledby] > h2,
+  .about h2 {
+    font-size: clamp(1.7rem, 3.2vw, 2.2rem);
+    font-weight: 800;
+    margin: 4.5rem 0 1.25rem;
+  }
+
+  .writing li {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: 0.25rem 2rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .writing p {
+    margin: 0;
+    max-width: 42rem;
+  }
+
+  .writing .post-meta {
+    display: flex;
+    flex-direction: column;
+    padding-top: 0.2rem;
+  }
+
+  .writing h3 {
+    font-size: 1.4rem;
+    margin: 0 0 0.35rem;
+    max-width: 40rem;
+  }
+
+  .writing h3 a {
+    color: inherit;
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 2px;
+  }
+
+  .writing h3 a:hover {
+    color: var(--link);
+  }
+
+  .building {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+
+  .building h3 {
+    font-size: 1.4rem;
+    margin: 1.25rem 0 0.35rem;
+  }
+
+  .building p {
+    margin: 0 0 0.6rem;
+  }
+
+  .shot {
+    height: 20rem;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+
+  .shot-kapila {
+    padding: 1.75rem 2.5rem 0;
+    background: var(--yellow);
+  }
+
+  .shot-kapila img {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .shot-ticket {
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+    padding: 1.75rem 2.5rem;
+    background: var(--blue);
+  }
+
+  .shot-ticket p {
+    margin: 0;
+    padding: 0.8rem 1.1rem;
+    background: #fff;
+    border-radius: 6px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+  }
+
+  .shot-ticket b {
+    display: block;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 0 4rem;
+    padding-bottom: 5rem;
+  }
+
+  .about h3 {
+    margin: 5rem 0 0.75rem;
+    font-size: 1.2rem;
+  }
+
+  .jobs li {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--border);
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+
+  .years {
+    color: var(--muted);
+  }
+
+  @media (max-width: 52rem) {
+    .hero-grid,
+    .building,
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hero-grid {
+      gap: 0;
+    }
+
+    .hero-text {
+      padding-block: 1rem;
+    }
+
+    .hero-bot {
+      width: min(15rem, 70%);
+      padding-top: 0.5rem;
+    }
+
+    .writing li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .writing .post-meta {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+    }
+
+    .shot {
+      height: auto;
+      max-height: 20rem;
+    }
+
+    .shot-kapila,
+    .shot-ticket {
+      padding-inline: 1.25rem;
+    }
+
+    .shot-ticket {
+      padding-block: 1.25rem;
+    }
+
+    .about h3 {
+      margin-top: 2.5rem;
+    }
+  }
+</style>

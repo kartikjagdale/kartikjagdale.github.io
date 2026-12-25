@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { series } from '../../data/taxonomy';
-import { getPosts, groupByCategory, postPath } from '../../lib/posts';
+import { formatDate, getPosts, groupByCategory, postPath } from '../../lib/posts';
 
 const groups = groupByCategory(await getPosts());
 ---
@@ -13,15 +13,19 @@ const groups = groupByCategory(await getPosts());
       groups.map((group) => (
         <section>
           <h2>{group.title}</h2>
-          <ul>
+          <ul class="posts">
             {group.items.map((item) =>
               item.kind === 'post' ? (
                 <li>
                   <a href={postPath(item.post)}>{item.post.data.title}</a>
+                  <p class="post-meta">{formatDate(item.post.data.date)}</p>
                 </li>
               ) : (
                 <li>
                   <strong>{series[item.id]}</strong>
+                  <p class="post-meta">
+                    {item.posts.length} parts, {formatDate(item.posts[0]!.data.date)}
+                  </p>
                   <ol>
                     {item.posts.map((post) => (
                       <li>
@@ -38,3 +42,40 @@ const groups = groupByCategory(await getPosts());
     }
   </main>
 </BaseLayout>
+
+<style>
+  h2 {
+    margin: 2.75rem 0 0.5rem;
+  }
+
+  .posts {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .posts > li {
+    padding-block: 0.9rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .posts > li > a,
+  .posts strong {
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .posts p {
+    margin: 0.15rem 0 0;
+  }
+
+  .posts ol {
+    margin: 0.6rem 0 0;
+    padding-left: 1.4rem;
+  }
+
+  .posts ol li + li {
+    margin-top: 0.3rem;
+  }
+</style>

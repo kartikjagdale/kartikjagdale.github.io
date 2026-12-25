@@ -1,4 +1,5 @@
 ---
+import { Font } from 'astro:assets';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -11,6 +12,8 @@ interface Props {
   modified?: Date;
   tags?: string[];
   noindex?: boolean;
+  /** Let the page set its own widths instead of one reading column. */
+  wide?: boolean;
 }
 
 const {
@@ -21,6 +24,7 @@ const {
   modified,
   tags = [],
   noindex = false,
+  wide = false,
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${site.title}` : `${site.title} · ${site.tagline}`;
@@ -30,14 +34,19 @@ const canonical = new URL(path, Astro.site).href;
 const image = new URL(site.ogImage, Astro.site).href;
 
 const nav = [
-  { href: '/', label: 'Home' },
   { href: '/blogs/', label: 'Blogs' },
+  { href: '/workflow', label: 'Workflow' },
   { href: '/papershelf/', label: 'Papershelf' },
   { href: '/resume', label: 'Resume' },
   { href: '/search', label: 'Search' },
-  { href: 'https://www.linkedin.com/in/kartikjagdale/details/certifications/', label: 'Certifications' },
+];
+
+const elsewhere = [
+  { href: 'https://www.linkedin.com/in/kartikjagdale/', label: 'LinkedIn' },
   { href: 'https://github.com/kartikjagdale', label: 'GitHub' },
   { href: 'https://medium.com/@kartikjagdale11', label: 'Medium' },
+  { href: 'https://www.linkedin.com/in/kartikjagdale/details/certifications/', label: 'Certifications' },
+  { href: '/feed.xml', label: 'RSS' },
 ];
 ---
 
@@ -69,14 +78,16 @@ const nav = [
 
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/feed.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="icon" href="/public/favicon.ico" />
+    <link rel="icon" href="/public/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="144x144" href="/public/apple-touch-icon.png" />
+    <Font cssVariable="--font-atkinson" preload />
+    <Font cssVariable="--font-atkinson-mono" />
     <slot name="head" />
   </head>
   <body>
-    <header class="site-header">
+    <header class="site-header wrap">
       <p class="site-title"><a href="/">{site.title}</a></p>
-      {site.descriptionLines.map((line) => <p class="site-description">{line}</p>)}
       <nav aria-label="Site">
         {
           nav.map(({ href, label }) => (
@@ -87,8 +98,15 @@ const nav = [
         }
       </nav>
     </header>
-    <div class="content">
-      <slot />
-    </div>
+    {wide ? <slot /> : <div class="content wrap"><div class="measure"><slot /></div></div>}
+    <footer class="site-footer">
+      <div class="pole"></div>
+      <div class="wrap">
+        <p>Kartik Jagdale, Amsterdam</p>
+        <ul>
+          {elsewhere.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+        </ul>
+      </div>
+    </footer>
   </body>
 </html>

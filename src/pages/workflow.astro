@@ -1,0 +1,53 @@
+---
+import { Font } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkflowDiagram from '../components/WorkflowDiagram.astro';
+---
+
+<BaseLayout
+  title="How I work with AI agents"
+  description="The workflow I use to build software with AI agents: three routes by size, proof for every checkbox, and a second agent that gives the verdict."
+>
+  <Fragment slot="head">
+    <Font cssVariable="--font-plex-sans" />
+    <Font cssVariable="--font-plex-mono" />
+  </Fragment>
+  <main>
+    <h1>How I work with AI agents</h1>
+    <p>
+      My test bed is a personal project with separate backend and frontend
+      repos. It has a custom MCP server (in Go) that exposes the backend's
+      schema (endpoints, types, auth) to the agents working on the frontend, so
+      the AI on one side can introspect the other without reading source code.
+    </p>
+    <p>
+      I started with a fixed chain of custom skills that every piece of work had
+      to go through. I have since retired it. Now the size of the work picks the
+      route:
+    </p>
+    <WorkflowDiagram />
+    <p>
+      The part I care about most is that the agent that builds a ticket does not
+      get to judge it.
+    </p>
+    <p>
+      The builder writes a proof under every acceptance checkbox: a command and
+      its result, or a screenshot. Then a second agent, on a different model,
+      re-runs the checks and writes the verdict into the ticket. A fail goes back
+      to the builder and a fresh verifier looks again. One ticket was sent back
+      seven times before it passed. A git hook refuses to mark a ticket done if
+      the proof is missing.
+    </p>
+    <p>
+      The planning skills are mostly
+      <a href="https://github.com/mattpocock/skills" target="_blank">Matt Pocock's</a>,
+      used as they come. The routing, the proof rule and the verifier are what I
+      added on top. I'm writing it up as a long-form blog post.
+    </p>
+    <p>
+      At work I apply the same playbook: GitLab MR review automation, agent
+      tools, custom skills, and hooks for internal workflows.
+    </p>
+
+  </main>
+</BaseLayout>
