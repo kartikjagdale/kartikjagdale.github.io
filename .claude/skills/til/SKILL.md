@@ -45,7 +45,9 @@ Done when every claim is checked or on a list of what you could not check.
 
 ## 5. Write it
 
-Follow [voice.md](voice.md), at whatever length the lesson needs. A stranger must understand the note without this session. Say honestly who did what: "Claude suggested X. I checked and found Y."
+Follow [voice.md](voice.md), at whatever length the lesson needs. A stranger must understand the note without this session.
+
+Never present Claude's work or findings as Kartik's. Mention Claude only when it matters to the reader. When the lesson is how an AI thinks or where it went wrong, the exchange is the story: show what he asked, what it said and how he corrected it, quoting only what was really said.
 
 Then edit it with `<blog>/.claude/skills/humanizer/SKILL.MD`, keeping only its final version. Every opinion, story, feeling and fact must come from Kartik or from step 4.
 

@@ -17,6 +17,8 @@ First person, talking to a colleague, in plain words. "Let's" and "you may ask" 
 
 Fix grammar, spelling and order. Keep his phrases and his examples.
 
+Before showing the draft, cut every line the reader would not miss: who told him, what they already know, and side facts. Keep who said what when the exchange is the story.
+
 Use full stops or commas where an em dash would go, and plain words where an arrow would go. State the point without hype.
 
 ## Examples
