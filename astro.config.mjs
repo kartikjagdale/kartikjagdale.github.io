@@ -20,7 +20,7 @@ export default defineConfig({
       customPages: [`${site}/kapila-legal/`],
       // The integration drops the slash from directory indexes. Match their canonical URLs.
       serialize(item) {
-        if (/\/(blogs|papershelf)$/.test(item.url)) item.url += '/';
+        if (/\/(blogs|papershelf|til)$/.test(item.url)) item.url += '/';
         return item;
       },
     }),
@@ -77,6 +77,7 @@ export default defineConfig({
         },
       ],
     }),
-    shikiConfig: { theme: 'github-light' },
+    // Both colour sets are written into each block; global.css picks the dark one.
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark-default' } },
   },
 });

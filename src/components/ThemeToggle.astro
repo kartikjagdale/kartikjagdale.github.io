@@ -1,0 +1,97 @@
+---
+/**
+ * The header's light/dark button. It ships hidden, so it never shows without JavaScript.
+ * BaseLayout's head script restores a saved dark choice; this one handles the button.
+ */
+---
+
+<button type="button" class="theme-toggle" aria-label="Switch to dark theme" hidden>
+  <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M13.5 3.5a8.6 8.6 0 1 0 7 12.4 7.2 7.2 0 0 1-7-12.4Z"></path>
+  </svg>
+  <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.25"></circle>
+    <path d="M12 2.5v2.25M12 19.25v2.25M2.5 12h2.25M19.25 12h2.25M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"></path>
+  </svg>
+</button>
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const button = document.querySelector('.theme-toggle');
+    const scheme = document.querySelector('meta[name="color-scheme"]');
+
+    const show = (dark) => {
+      if (dark) root.dataset.theme = 'dark';
+      else delete root.dataset.theme;
+      scheme.content = dark ? 'dark' : 'only light';
+      const label = `Switch to ${dark ? 'light' : 'dark'} theme`;
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    };
+
+    show(root.dataset.theme === 'dark');
+    button.hidden = false;
+
+    button.addEventListener('click', () => {
+      const dark = root.dataset.theme !== 'dark';
+      show(dark);
+      // Without storage the choice lasts for this page only.
+      try {
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      } catch {}
+    });
+
+    // Back and Forward can restore a page as it was left, with the old theme.
+    addEventListener('pageshow', (event) => {
+      if (!event.persisted) return;
+      try {
+        show(localStorage.getItem('theme') === 'dark');
+      } catch {}
+    });
+  })();
+</script>
+
+<style>
+  .theme-toggle {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .theme-toggle[hidden] {
+    display: none;
+  }
+
+  /* Only for a real pointer: on touch screens the tint would stay after a tap. */
+  @media (hover: hover) {
+    .theme-toggle:hover {
+      background: var(--surface);
+    }
+  }
+
+  svg {
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .sun,
+  :global(:root[data-theme='dark']) .moon {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .sun {
+    display: block;
+  }
+</style>

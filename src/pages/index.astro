@@ -2,11 +2,14 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Bot from '../components/Bot.astro';
+import NoteList from '../components/NoteList.astro';
 import kapila from '../assets/kapila-explain.webp';
 import { categories, series } from '../data/taxonomy';
+import { getNotes } from '../lib/notes';
 import { categoryOf, formatDate, getPosts, postPath, seriesPosts } from '../lib/posts';
 
 const posts = await getPosts();
+const notes = (await getNotes()).slice(0, 3);
 
 /** Newest first. A series is one entry, so it does not crowd out everything else. */
 const writing = posts
@@ -25,13 +28,56 @@ const writing = posts
     };
   });
 
-const jobs = [
-  { years: '2024 to now', company: 'Zivver', role: 'Senior Software Engineer', place: 'Amsterdam' },
-  { years: '2023 to 2024', company: 'Synechron', role: 'Lead, Technology', place: 'Pune' },
-  { years: '2022 to 2023', company: 'Novisto', role: 'Senior Frontend Developer, contract', place: 'Montreal' },
-  { years: '2019 to 2022', company: 'Coditas', role: 'Frontend Engineer', place: 'Pune' },
-  { years: '2018 to 2019', company: 'Jombay', role: 'Frontend Engineer', place: 'Pune' },
-  { years: '2016 to 2018', company: 'Aviabird', role: 'Full Stack Developer', place: 'Pune' },
+interface Job {
+  years: string;
+  company: string;
+  url: string;
+  acquiredBy?: { company: string; url: string };
+  role: string;
+  place: string;
+}
+
+const jobs: Job[] = [
+  {
+    years: '2024 to now',
+    company: 'Zivver',
+    url: 'https://www.zivver.com/',
+    acquiredBy: { company: 'Kiteworks', url: 'https://www.kiteworks.com/' },
+    role: 'Senior Software Engineer',
+    place: 'Amsterdam',
+  },
+  { years: '2023 to 2024', company: 'Synechron', url: 'https://www.synechron.com/', role: 'Lead, Technology', place: 'Pune' },
+  { years: '2022 to 2023', company: 'Novisto', url: 'https://novisto.com/', role: 'Senior Frontend Developer, contract', place: 'Montreal' },
+  { years: '2019 to 2022', company: 'Coditas', url: 'https://coditas.com/', role: 'Frontend Engineer', place: 'Pune' },
+  { years: '2018 to 2019', company: 'Jombay', url: 'https://www.jombay.com/', role: 'Frontend Engineer', place: 'Pune' },
+  { years: '2016 to 2018', company: 'Aviabird', url: 'https://aviabird.com/', role: 'Full Stack Developer', place: 'Pune' },
+];
+
+const stack: { label: string; items: string[] }[] = [
+  { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Go', 'Python', 'HTML', 'CSS / SCSS'] },
+  { label: 'Frameworks and state', items: ['Angular', 'React', 'React Native', 'NgRx', 'RxJS', 'Redux'] },
+  {
+    label: 'UI and design systems',
+    items: ['Web Components', 'Lit', 'Stencil', 'Tailwind CSS', 'shadcn/ui', 'Angular Material', 'PrimeNG', 'AG Grid', 'Figma'],
+  },
+  {
+    label: 'Testing and quality',
+    items: ['Playwright', 'Jest', 'ESLint', 'Prettier', 'Husky', 'Lighthouse', 'WCAG audits'],
+  },
+  { label: 'Backend and cloud', items: ['Node.js', 'PostgreSQL', 'REST APIs', 'Docker', 'AWS', 'Firebase'] },
+  { label: 'Architecture and release', items: ['Nx', 'Micro frontends', 'GitLab CI/CD', 'GitHub Actions'] },
+  {
+    label: 'AI tools',
+    items: [
+      'Claude Code',
+      'MCP servers',
+      'Chrome DevTools MCP',
+      'Custom skills',
+      'Hooks',
+      'Context engineering',
+      'llama.cpp',
+    ],
+  },
 ];
 ---
 
@@ -89,6 +135,18 @@ const jobs = [
       <p><a href="/blogs/">All posts</a></p>
     </section>
 
+    {
+      notes.length > 0 && (
+        <section class="wrap" aria-labelledby="til">
+          <h2 id="til">Today I Learned</h2>
+          <NoteList notes={notes} />
+          <p>
+            <a href="/til/">All notes</a>
+          </p>
+        </section>
+      )
+    }
+
     <section class="wrap" aria-labelledby="building">
       <h2 id="building">What I'm building</h2>
       <div class="building">
@@ -121,21 +179,39 @@ const jobs = [
       </div>
     </section>
 
+    <section class="wrap" aria-labelledby="stack">
+      <h2 id="stack">What I work with</h2>
+      <div class="stack">
+        {
+          stack.map((group, index) => (
+            <div>
+              <h3 id={`stack-${index}`}>{group.label}</h3>
+              <ul role="list" aria-labelledby={`stack-${index}`}>
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
     <section class="wrap about" aria-labelledby="about">
       <div>
         <h2 id="about">A bit more about me</h2>
         <p>
-          I started out in Pune writing Ruby on Rails and Elixir, then moved to the frontend and stayed. A lot of my
-          work since has been moving large apps from old AngularJS to modern Angular, and building web components that
-          other teams use.
+          Most of my career has been Angular at scale, from 1.x through 21+. I've moved large apps off old AngularJS,
+          worked on micro frontends, and built web components and SDKs that other teams use.
         </p>
         <p>
-          I like the people side as much as the code. I've mentored juniors and interns, helped new hires settle in,
-          and finished Google's
+          Lately I've gone deep on engineering with AI agents. I built an MCP server that shows a backend's schema to
+          the agents working on its frontend. I've also written my own Claude Code skills, and a hook that blocks a
+          commit until the build, tests and lint pass.
+        </p>
+        <p>
+          I like the people side as much as the code. I mentor, coach, help new hires settle in, and finished Google's
           <a href="https://www.coursera.org/account/accomplishments/specialization/2Y4LLD6N0Q4D" target="_blank">People Management Essentials</a>.
-        </p>
-        <p>
-          The best way to reach me is <a href="https://www.linkedin.com/in/kartikjagdale/" target="_blank">LinkedIn</a>.
         </p>
       </div>
       <div>
@@ -146,7 +222,9 @@ const jobs = [
               <li>
                 <span class="years">{job.years}</span>
                 <span>
-                  <strong>{job.company}</strong>, {job.place}
+                  <a href={job.url} target="_blank">{job.company}</a>{job.acquiredBy && (
+                    <Fragment> (acquired by <a href={job.acquiredBy.url} target="_blank">{job.acquiredBy.company}</a>)</Fragment>
+                  )}, {job.place}
                   <br />
                   {job.role}
                 </span>
@@ -154,6 +232,16 @@ const jobs = [
             ))
           }
         </ul>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="contact">
+      <div class="wrap">
+        <h2 id="contact">Say hello</h2>
+        <p>LinkedIn is the best way to reach me.</p>
+        <p>
+          <a class="button" href="https://www.linkedin.com/in/kartikjagdale/" target="_blank">Message me on LinkedIn</a>
+        </p>
       </div>
     </section>
   </main>
@@ -202,7 +290,7 @@ const jobs = [
   .button {
     padding: 0.7rem 1.3rem;
     background: var(--fg);
-    color: #fff;
+    color: var(--bg);
     font-weight: 700;
     text-decoration: none;
     border-radius: 6px;
@@ -228,7 +316,8 @@ const jobs = [
   }
 
   section[aria-labelledby] > h2,
-  .about h2 {
+  .about h2,
+  .contact h2 {
     font-size: clamp(1.7rem, 3.2vw, 2.2rem);
     font-weight: 800;
     margin: 4.5rem 0 1.25rem;
@@ -310,7 +399,7 @@ const jobs = [
   .shot-ticket p {
     margin: 0;
     padding: 0.8rem 1.1rem;
-    background: #fff;
+    background: var(--bg);
     border-radius: 6px;
     font-size: 1.05rem;
     line-height: 1.4;
@@ -320,11 +409,53 @@ const jobs = [
     display: block;
   }
 
+  .stack {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .stack > div {
+    padding: 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--bg);
+  }
+
+  /* The seventh card fills its own row. */
+  .stack > div:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stack h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+  }
+
+  .stack ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .stack li {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 1rem;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
   .about {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 0 4rem;
-    padding-bottom: 5rem;
+    padding-bottom: 4.5rem;
   }
 
   .about h3 {
@@ -342,8 +473,31 @@ const jobs = [
     line-height: 1.45;
   }
 
+  .jobs a {
+    font-weight: 700;
+  }
+
   .years {
     color: var(--muted);
+  }
+
+  /* A full-width band that runs straight into the footer's pole. */
+  .contact {
+    padding-block: 4.5rem;
+    background: var(--surface);
+  }
+
+  /* The band's padding does the spacing; a margin here would open a gap above it. */
+  .contact h2 {
+    margin-top: 0;
+  }
+
+  .contact p:last-child {
+    margin-bottom: 0;
+  }
+
+  .contact .button {
+    display: inline-block;
   }
 
   @media (max-width: 52rem) {
@@ -370,6 +524,10 @@ const jobs = [
       grid-template-columns: minmax(0, 1fr);
     }
 
+    .stack {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .writing .post-meta {
       flex-direction: row;
       flex-wrap: wrap;
@@ -392,6 +550,12 @@ const jobs = [
 
     .about h3 {
       margin-top: 2.5rem;
+    }
+  }
+
+  @media (max-width: 36rem) {
+    .stack {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 </style>

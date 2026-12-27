@@ -20,4 +20,15 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { blog };
+/** Short "Today I Learned" notes. The file name is the URL: til/<slug>.md is /til/<slug>. */
+const til = defineCollection({
+  loader: glob({ base: './src/content/til', pattern: '*.md' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string().optional(),
+    date: z.coerce.date(),
+    tags: z.array(z.string()).default([]),
+  }),
+});
+
+export const collections = { blog, til };

@@ -115,6 +115,18 @@
     --wf-mono: var(--font-plex-mono);
     margin: 1.5rem 0;
   }
+  @media screen {
+    :global(:root[data-theme='dark']) .workflow {
+      --wf-surface: #132936;
+      --wf-fg: #e4edf2;
+      --wf-muted: #a2b7c3;
+      --wf-line: #2e4a5b;
+      --wf-line-strong: #587a8f;
+      --wf-accent: #5cc895;
+      --wf-accent-soft: #163c36;
+      --wf-gate: #f79d57;
+    }
+  }
   .workflow-scroll {
     overflow-x: auto;
     background: var(--wf-surface);

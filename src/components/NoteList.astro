@@ -1,0 +1,52 @@
+---
+/** TIL notes as dated links, on /til/ and the homepage. */
+import { notePath, type Note } from '../lib/notes';
+import { formatDate } from '../lib/posts';
+
+interface Props {
+  notes: Note[];
+}
+
+const { notes } = Astro.props;
+---
+
+<ul class="notes" role="list">
+  {
+    notes.map((note) => (
+      <li>
+        <time class="post-meta" datetime={note.data.date.toISOString().slice(0, 10)}>
+          {formatDate(note.data.date)}
+        </time>
+        <a href={notePath(note)}>{note.data.title}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .notes {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.1rem 2rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--border);
+  }
+
+  a {
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  @media (max-width: 52rem) {
+    li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

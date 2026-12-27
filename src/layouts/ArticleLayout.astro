@@ -1,0 +1,38 @@
+---
+/** A dated piece of writing: a blog post or a TIL note. Search indexes the article. */
+import BaseLayout from './BaseLayout.astro';
+import { formatDate } from '../lib/posts';
+
+interface Props {
+  /** The list this belongs to, linked above the title. */
+  section: { href: string; label: string };
+  title: string;
+  description?: string;
+  date: Date;
+  updated?: Date;
+  tags: string[];
+  /** Shown after the date, such as the reading time. */
+  detail?: string;
+}
+
+const { section, title, description, date, updated, tags, detail } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} type="article" published={date} modified={updated} tags={tags}>
+  <main>
+    <article class="prose" data-pagefind-body>
+      <header>
+        <p class="section-link" data-pagefind-ignore><a href={section.href}>{section.label}</a></p>
+        <h1>{title}</h1>
+        <p class="post-meta">
+          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
+          {updated && <> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time></>}
+          {detail && `· ${detail}`}
+        </p>
+      </header>
+      <slot />
+    </article>
+
+    <slot name="after" />
+  </main>
+</BaseLayout>

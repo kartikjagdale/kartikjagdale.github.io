@@ -1,0 +1,16 @@
+---
+import NoteList from '../../components/NoteList.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNotes } from '../../lib/notes';
+
+const notes = await getNotes();
+const introduction = "Short notes on things I've learned.";
+---
+
+<BaseLayout title="Today I Learned" description={introduction}>
+  <main>
+    <h1>Today I Learned</h1>
+    <p>{introduction}</p>
+    {notes.length > 0 ? <NoteList notes={notes} /> : <p>No notes yet.</p>}
+  </main>
+</BaseLayout>

@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 
@@ -35,11 +36,16 @@ const image = new URL(site.ogImage, Astro.site).href;
 
 const nav = [
   { href: '/blogs/', label: 'Blogs' },
+  { href: '/til/', label: 'TIL' },
   { href: '/workflow', label: 'Workflow' },
   { href: '/papershelf/', label: 'Papershelf' },
   { href: '/resume', label: 'Resume' },
   { href: '/search', label: 'Search' },
 ];
+
+/** Pages inside a section, such as /til/x in /til/, mark that section in the nav. */
+const currentFor = (href: string) =>
+  path === href ? 'page' : href.endsWith('/') && path.startsWith(href) ? 'true' : undefined;
 
 const elsewhere = [
   { href: 'https://www.linkedin.com/in/kartikjagdale/', label: 'LinkedIn' },
@@ -56,6 +62,12 @@ const elsewhere = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="only light" />
+    <script is:inline>
+      // Light unless this visitor chose dark with the header button. Runs before first paint.
+      try {
+        if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      } catch {}
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -91,12 +103,13 @@ const elsewhere = [
       <nav aria-label="Site">
         {
           nav.map(({ href, label }) => (
-            <a href={href} aria-current={path === href ? 'page' : undefined}>
+            <a href={href} aria-current={currentFor(href)}>
               {label}
             </a>
           ))
         }
       </nav>
+      <ThemeToggle />
     </header>
     {wide ? <slot /> : <div class="content wrap"><div class="measure"><slot /></div></div>}
     <footer class="site-footer">

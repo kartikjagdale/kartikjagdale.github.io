@@ -1,7 +1,7 @@
 ---
-import BaseLayout from './BaseLayout.astro';
+import ArticleLayout from './ArticleLayout.astro';
 import { series } from '../data/taxonomy';
-import { formatDate, postPath, readingMinutes, type Post } from '../lib/posts';
+import { postPath, readingMinutes, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
@@ -17,49 +17,45 @@ const previous = siblings[index - 1];
 const next = siblings[index + 1];
 ---
 
-<BaseLayout title={title} description={description} type="article" published={date} modified={updated} tags={tags}>
-  <main>
-    <article class="prose" data-pagefind-body>
-      <header>
-        <h1>{title}</h1>
-        <p class="post-meta">
-          <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time>
-          {updated && <> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{formatDate(updated)}</time></>}
-          · {readingMinutes(post)} min read
-        </p>
-      </header>
-      <slot />
-    </article>
+<ArticleLayout
+  section={{ href: '/blogs/', label: 'Blogs' }}
+  title={title}
+  description={description}
+  date={date}
+  updated={updated}
+  tags={tags}
+  detail={`${readingMinutes(post)} min read`}
+>
+  <slot />
 
-    {
-      seriesId && (
-        <nav class="series-nav" aria-label="Series">
-          <p>
-            Part {index + 1} of {siblings.length} in <strong>{series[seriesId]}</strong>
-          </p>
-          <ol>
-            {siblings.map((sibling) => (
-              <li>
-                <a href={postPath(sibling)} aria-current={sibling.id === post.id ? 'page' : undefined}>
-                  {sibling.data.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <p class="series-steps">
-            {previous && (
-              <a href={postPath(previous)} rel="prev">
-                ← Previous: {previous.data.title}
+  {
+    seriesId && (
+      <nav class="series-nav" aria-label="Series" slot="after">
+        <p>
+          Part {index + 1} of {siblings.length} in <strong>{series[seriesId]}</strong>
+        </p>
+        <ol>
+          {siblings.map((sibling) => (
+            <li>
+              <a href={postPath(sibling)} aria-current={sibling.id === post.id ? 'page' : undefined}>
+                {sibling.data.title}
               </a>
-            )}
-            {next && (
-              <a href={postPath(next)} rel="next">
-                Next: {next.data.title} →
-              </a>
-            )}
-          </p>
-        </nav>
-      )
-    }
-  </main>
-</BaseLayout>
+            </li>
+          ))}
+        </ol>
+        <p class="series-steps">
+          {previous && (
+            <a href={postPath(previous)} rel="prev">
+              Previous: {previous.data.title}
+            </a>
+          )}
+          {next && (
+            <a href={postPath(next)} rel="next">
+              Next: {next.data.title}
+            </a>
+          )}
+        </p>
+      </nav>
+    )
+  }
+</ArticleLayout>

@@ -3,33 +3,33 @@
 ---
 
 <svg class="bot" viewBox="70 34 560 598" role="img" aria-label="A friendly robot waving" fill="none" stroke-linecap="round" stroke-linejoin="round">
-<path d="M192 492C140 510 122 570 128 660" stroke="#16303f" stroke-width="62"/>
+<path d="M192 492C140 510 122 570 128 660" class="rim" stroke="#16303f" stroke-width="62"/>
 <path d="M192 492C140 510 122 570 128 660" stroke="#ffffff" stroke-width="40"/>
 <g class="arm">
-<path d="M448 492C520 500 566 460 568 390" stroke="#16303f" stroke-width="62"/>
+<path d="M448 492C520 500 566 460 568 390" class="rim" stroke="#16303f" stroke-width="62"/>
 <path d="M448 492C520 500 566 460 568 390" stroke="#ffffff" stroke-width="40"/>
-<path d="M568 362L536 328" stroke="#16303f" stroke-width="36"/>
-<path d="M568 362L570 312" stroke="#16303f" stroke-width="36"/>
-<path d="M568 362L604 330" stroke="#16303f" stroke-width="36"/>
-<circle cx="568" cy="362" r="33" fill="#f5b21a" stroke="#16303f" stroke-width="11"/>
+<path d="M568 362L536 328" class="rim" stroke="#16303f" stroke-width="36"/>
+<path d="M568 362L570 312" class="rim" stroke="#16303f" stroke-width="36"/>
+<path d="M568 362L604 330" class="rim" stroke="#16303f" stroke-width="36"/>
+<circle cx="568" cy="362" r="33" fill="#f5b21a" class="rim" stroke="#16303f" stroke-width="11"/>
 <path d="M568 362L536 328" stroke="#f5b21a" stroke-width="16"/>
 <path d="M568 362L570 312" stroke="#f5b21a" stroke-width="16"/>
 <path d="M568 362L604 330" stroke="#f5b21a" stroke-width="16"/>
 </g>
-<rect x="282" y="362" width="76" height="40" fill="#089add" stroke="#16303f" stroke-width="12"/>
+<rect x="282" y="362" width="76" height="40" fill="#089add" class="rim" stroke="#16303f" stroke-width="12"/>
 <path d="M188 632V488a88 88 0 0 1 88-88h88a88 88 0 0 1 88 88v144Z" fill="#ffffff"/>
 <path d="M396 408a88 88 0 0 1 56 80v144h-60c14-70 18-150 4-224Z" fill="#e1edf3"/>
-<path d="M188 632V488a88 88 0 0 1 88-88h88a88 88 0 0 1 88 88v144" fill="none" stroke="#16303f" stroke-width="12"/>
+<path d="M188 632V488a88 88 0 0 1 88-88h88a88 88 0 0 1 88 88v144" fill="none" class="rim" stroke="#16303f" stroke-width="12"/>
 <rect x="270" y="464" width="100" height="92" rx="18" fill="#089add" stroke="#16303f" stroke-width="11"/>
 <path d="M295 511l18 19 33-39" stroke="#fff" stroke-width="13" fill="none"/>
 <g class="head">
-<path d="M320 136V84" stroke="#16303f" stroke-width="12"/>
-<circle class="lamp" cx="320" cy="66" r="21" fill="#d92c3a" stroke="#16303f" stroke-width="11"/>
-<rect x="128" y="196" width="60" height="100" rx="24" fill="#f5b21a" stroke="#16303f" stroke-width="12"/>
-<rect x="452" y="196" width="60" height="100" rx="24" fill="#f5b21a" stroke="#16303f" stroke-width="12"/>
+<path d="M320 136V84" class="rim" stroke="#16303f" stroke-width="12"/>
+<circle class="lamp rim" cx="320" cy="66" r="21" fill="#d92c3a" stroke="#16303f" stroke-width="11"/>
+<rect x="128" y="196" width="60" height="100" rx="24" fill="#f5b21a" class="rim" stroke="#16303f" stroke-width="12"/>
+<rect x="452" y="196" width="60" height="100" rx="24" fill="#f5b21a" class="rim" stroke="#16303f" stroke-width="12"/>
 <rect x="164" y="132" width="312" height="232" rx="70" fill="#ffffff"/>
 <path d="M406 132a70 70 0 0 1 70 70v92a70 70 0 0 1-70 70H234a70 70 0 0 1-60-34c60 16 150 14 200-6 52-22 66-70 62-122-2-34-12-56-30-70Z" fill="#e1edf3"/>
-<rect x="164" y="132" width="312" height="232" rx="70" fill="none" stroke="#16303f" stroke-width="12"/>
+<rect x="164" y="132" width="312" height="232" rx="70" fill="none" class="rim" stroke="#16303f" stroke-width="12"/>
 <g class="eye" style="transform-origin:254px 240px">
 <circle cx="254" cy="240" r="40" fill="#16303f"/>
 <g class="pupil">
@@ -73,6 +73,11 @@
     display: block;
     width: 100%;
     height: auto;
+  }
+
+  /* On navy the ink outline disappears, so the outside edge turns steel blue. */
+  :global(:root[data-theme='dark']) .rim {
+    stroke: #6d90a6;
   }
 
   .pupil {

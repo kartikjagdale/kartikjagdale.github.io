@@ -1,0 +1,29 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getNotes, type Note } from '../../lib/notes';
+
+export const getStaticPaths = (async () => {
+  const notes = await getNotes();
+  return notes.map((note) => ({ params: { slug: note.id }, props: { note } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  note: Note;
+}
+
+const { note } = Astro.props;
+const { title, description, date, tags } = note.data;
+const { Content } = await render(note);
+---
+
+<ArticleLayout
+  section={{ href: '/til/', label: 'Today I Learned' }}
+  title={title}
+  description={description}
+  date={date}
+  tags={tags}
+>
+  <Content />
+</ArticleLayout>

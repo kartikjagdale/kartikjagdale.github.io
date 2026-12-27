@@ -1,6 +1,7 @@
 /*
  * The palette matches the homepage bot (src/components/Bot.astro): navy ink with
- * blue, yellow and red accents. Light mode only.
+ * blue, yellow and red accents. Light is the default; dark applies only after the
+ * visitor picks it with the header button (data-theme="dark" on <html>).
  */
 :root {
   /* `only` asks browsers not to darken the page themselves. */
@@ -14,11 +15,32 @@
   --blue: #089add;
   --yellow: #f5b21a;
   --red: #d92c3a;
+  /* The 1px lines of the square grid behind the page. */
+  --grid: rgb(22 48 63 / 0.045);
+  --grid-size: 2rem;
   --font: var(--font-atkinson);
   --mono: var(--font-atkinson-mono);
   --measure: 44rem;
   --page: 68rem;
   --gutter: 1.25rem;
+}
+
+/*
+ * The same ink, deepened into the background. Every pair used for text passes WCAG AA.
+ * Screen only: paper stays light, since printers drop backgrounds.
+ */
+@media screen {
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+    --bg: #0f222d;
+    --fg: #e4edf2;
+    --muted: #a2b7c3;
+    --border: #2e4a5b;
+    --surface: #172e3b;
+    --link: #62c4ee;
+    --grid: rgb(190 220 235 / 0.035);
+    --code-bg: #0a1a23;
+  }
 }
 
 *,
@@ -33,7 +55,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
   color: var(--fg);
   font: 1.125rem/1.6 var(--font);
   overflow-wrap: break-word;
@@ -113,8 +139,17 @@ img {
   height: auto;
 }
 
+/* Solid, so the grid does not show through a transparent image. */
 .prose img {
   margin: 1.5rem auto;
+  background: var(--bg);
+}
+
+/* Post images and diagrams are drawn for a white page, so they keep one. */
+:root[data-theme='dark'] .prose img {
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #fff;
 }
 
 table {
@@ -130,6 +165,7 @@ td {
   border: 1px solid var(--border);
   padding: 0.45rem 0.75rem;
   text-align: left;
+  background: var(--bg);
 }
 
 th {
@@ -153,7 +189,20 @@ pre {
   padding: 1rem;
   border: 1px solid var(--border);
   border-radius: 6px;
+  background: var(--bg);
   line-height: 1.5;
+}
+
+/* Shiki writes its colours inline, so the dark set has to override them. */
+@media screen {
+  :root[data-theme='dark'] .astro-code,
+  :root[data-theme='dark'] .astro-code span {
+    color: var(--shiki-dark) !important;
+  }
+
+  :root[data-theme='dark'] .astro-code {
+    background-color: var(--code-bg) !important;
+  }
 }
 
 /* The painted pole: the rail the homepage bot stands on, and the top of the footer. */
@@ -169,15 +218,15 @@ pre {
 }
 
 .site-header {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  grid-template-areas: 'title nav toggle';
   align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 2rem;
   padding-block: 1.25rem;
 }
 
 .site-title {
+  grid-area: title;
   margin: 0;
   font-size: 1.2rem;
   font-weight: 800;
@@ -190,6 +239,7 @@ pre {
 }
 
 .site-header nav {
+  grid-area: nav;
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.4rem;
@@ -200,11 +250,33 @@ pre {
 }
 
 .site-header nav a:hover,
-.site-header nav [aria-current='page'] {
+.site-header nav [aria-current] {
   text-decoration: underline;
   text-decoration-color: var(--blue);
   text-decoration-thickness: 3px;
   text-underline-offset: 0.35em;
+}
+
+/* The negative margins keep the header's height and line the icon up with the content edge. */
+.site-header .theme-toggle {
+  grid-area: toggle;
+  align-self: center;
+  margin: -0.5rem -0.65rem -0.5rem 0.75rem;
+}
+
+/* Too narrow for one row: the button stays beside the title and the nav goes below. */
+@media (max-width: 48rem) {
+  .site-header {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'title toggle'
+      'nav nav';
+    row-gap: 0.5rem;
+  }
+
+  .site-title {
+    align-self: center;
+  }
 }
 
 .content {
@@ -230,6 +302,10 @@ pre {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.section-link {
+  margin: 0 0 0.5rem;
 }
 
 .post-meta,
@@ -279,4 +355,11 @@ pre {
   --pf-skeleton-shine: var(--border);
   --pf-hover: var(--surface);
   --pf-mark: var(--fg);
+}
+
+:root[data-theme='dark'] .search {
+  --pf-error-bg: #2a1a1f;
+  --pf-error-border: #6b2a33;
+  --pf-error-text: #ff9aa2;
+  --pf-error-text-secondary: #ff9aa2;
 }

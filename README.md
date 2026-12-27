@@ -51,13 +51,33 @@ Search works in a built site (`pnpm build && pnpm preview`), not in `pnpm dev`.
 
 The blog index, series navigation, feed, sitemap and search pick the post up on their own.
 
+## Adding a TIL Note
+
+Create `src/content/til/<slug>.md`. It is published at `/til/<slug>`.
+
+```yaml
+---
+title: "What I learned"
+date: 2026-01-31
+tags: ["git"]          # optional
+description: "One sentence."   # optional
+---
+```
+
+`/til/`, the homepage (latest three), feed, sitemap and search pick the note up on their own.
+
+## Theme and Scripts
+
+The site is light by default. Dark applies only when a visitor picks it with the header button; the system setting is not followed, so there are no `prefers-color-scheme` rules. The only scripts are the theme toggle, the homepage bot's eyes and `/search`.
+
 ## Project Structure
 
 ```
 src/content/blog/   → Posts
+src/content/til/    → "Today I Learned" notes
 src/data/           → Site details, category and series titles, papers
 src/layouts/        → Page shell and post layout
-src/components/     → Homepage workflow diagram
+src/components/     → Homepage bot, workflow diagram, note list, theme toggle
 src/pages/          → Routes
 src/styles/         → Stylesheet
 public/             → Files copied as they are (public/public/x is served at /public/x)

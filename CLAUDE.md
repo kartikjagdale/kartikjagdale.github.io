@@ -21,12 +21,14 @@ Run `pnpm check && pnpm build && pnpm check:site` before committing. CI runs the
 ## Architecture
 
 - `src/content/blog/<category>/<slug>.md` — posts; schema in `src/content.config.ts`
+- `src/content/til/<slug>.md` — "Today I Learned" notes; same config file
 - `src/data/taxonomy.ts` — category and series titles; key order is the blog index order
 - `src/data/papers.ts` — papershelf entries
-- `src/layouts/` — `BaseLayout.astro` (head, header, nav), `PostLayout.astro` (date, reading time, series navigation)
+- `src/layouts/` — `BaseLayout.astro` (head, header, nav), `ArticleLayout.astro` (title, date, searchable body; used by posts and notes), `PostLayout.astro` (reading time, series navigation)
 - `src/pages/` — routes. The homepage content is in `index.astro`
-- `src/styles/global.css` — the one site stylesheet
-- `src/components/WorkflowDiagram.astro` — the homepage SVG diagram and its styles
+- `src/styles/global.css` — the one site stylesheet, including the dark palette and the grid background
+- `src/components/WorkflowDiagram.astro` — the `/workflow` SVG diagram and its styles
+- `src/components/ThemeToggle.astro` — the header's light/dark button and its script
 - `public/` — copied unchanged
 
 ## Rules
@@ -34,10 +36,15 @@ Run `pnpm check && pnpm build && pnpm check:site` before committing. CI runs the
 - URLs must not change. `build.format: 'preserve'` makes `x.astro` build `x.html` and `x/index.astro` build `x/index.html`; `scripts/legacy-urls.txt` lists what must keep resolving.
 - `public/public/x` is served at `/public/x`.
 - `public/kapila-legal/index.html` is an app's published privacy policy. Change it only when asked.
-- Light mode only: no dark values and no `prefers-color-scheme` rules (the privacy policy keeps its own).
-- No JavaScript on ordinary pages. `/search` is the only page that loads any.
+- Light is the default. Dark is opt-in through the header button (`data-theme="dark"` on `<html>`, remembered in `localStorage`). Never follow the system setting and add no `prefers-color-scheme` rules (the privacy policy keeps its own).
+- A new fixed colour needs a dark counterpart; prefer the variables in `global.css`.
+- The only scripts are the theme toggle, the homepage bot's eyes and `/search`.
 - `compressHTML` stays `true`; Astro's default drops the spaces between text and inline elements.
 
 ## Adding a Post
 
 Create `src/content/blog/<category>/<slug>.md` with `title`, `description`, `date`, `tags` and optionally `updated` and `series: { id, order }`. A new category or series needs a title in `src/data/taxonomy.ts`. There is no index file to edit.
+
+## Adding a TIL Note
+
+Create `src/content/til/<slug>.md` with `title`, `date` and optionally `tags` and `description`. It is published at `/til/<slug>` and appears on `/til/`, the homepage (latest three), the feed, sitemap and search.
