@@ -45,8 +45,8 @@ You may ask, isn't there a shorter way? Yes, and it's the one I found first:
 { "attribution": false }
 ```
 
-It does the same thing, but it needs Claude Code v2.1.281 or later. Older versions skip the whole settings file when they see it, so you would lose your other settings too. Claude pointed this out and suggested the longer version, so that's the one I use.
+This works too, but only on Claude Code v2.1.281 or later. Older versions will ignore your whole settings file, so I went with the longer one.
 
-This file covers all your projects on that computer. Commits you already made keep the line.
+You only have to do this once per computer.
 
 All the options are in the [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference#attribution).
